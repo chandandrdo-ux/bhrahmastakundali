@@ -287,7 +287,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <p id="mahadev-banner-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant truncate">Mahadev aapki Kundli aur pichhle prashno se jude hain</p>
         </div>
-        <span id="chat-memory-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary bg-dark-surface-container px-2 py-1 rounded-full border border-dark-outline-variant shrink-0 tabular-nums">0 msgs</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="gemini-status-btn" type="button" onclick="openGeminiSetup()" class="font-label text-label-sm px-2.5 py-1 rounded-full border border-dark-primary bg-dark-surface-container text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change">Connect Gemini</button>
+          <span id="chat-memory-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary bg-dark-surface-container px-2 py-1 rounded-full border border-dark-outline-variant tabular-nums">0 msgs</span>
+        </div>
       </div>
     </section>
 
@@ -333,14 +336,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="add-family-txt">+ New User (Chat se Kundli Banayein)</span>
         </button>
 
-        <!-- Optional Dual-Mode Gemini API Key (Falls back to Local Engine automatically) -->
+        <!-- Dual-Mode Gemini API Key (Online Gemini Primary + Local Offline Fallback) -->
         <form onsubmit="event.preventDefault(); saveGeminiKey();" class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-3 flex flex-col gap-2">
           <div class="flex items-center justify-between gap-2">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Gemini AI Key (Optional • Auto Fallback)</span>
-            <span id="gemini-mode-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">Gemini + Local</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Live Gemini AI Key (Online Primary)</span>
+            <span id="gemini-mode-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">Local Fallback</span>
           </div>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Google AI Studio (aistudio.google.com) se free <span class="font-mono text-dark-on-surface">AIza...</span> key yahan save karein. Offline hone par Local Engine chalega.</p>
           <div class="flex items-center gap-2">
-            <input id="gemini-key-input" type="password" placeholder="GEMINI_API_KEY (Optional)..." class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded px-2.5 py-1.5 font-mono text-mono-sm text-dark-on-surface placeholder:text-dark-on-surface-variant">
+            <input id="gemini-key-input" type="password" placeholder="AIzaSy... (Google AI Studio Key)" class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded px-2.5 py-1.5 font-mono text-mono-sm text-dark-on-surface placeholder:text-dark-on-surface-variant">
             <button type="submit" class="rounded bg-dark-primary text-dark-on-primary font-label text-label-sm px-3 py-1.5 shrink-0">Save</button>
           </div>
         </form>
@@ -612,8 +616,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var hero = document.getElementById("welcome-hero");
       var banner = document.getElementById("mahadev-chat-banner");
       var memBadge = document.getElementById("chat-memory-badge");
+      var gemBtn = document.getElementById("gemini-status-btn");
+      var gemBadge = document.getElementById("gemini-mode-badge");
       var bannerTitle = document.getElementById("mahadev-banner-title");
       var bannerSub = document.getElementById("mahadev-banner-sub");
+      var hasGemKey = false;
+      try { hasGemKey = !!(localStorage.getItem("brahmastra_gemini_key") || window.GEMINI_API_KEY); } catch (e) {}
+      if (gemBtn) gemBtn.textContent = hasGemKey ? "Gemini Live" : "Connect Gemini";
+      if (gemBadge) gemBadge.textContent = hasGemKey ? "Online + Fallback" : "Local Fallback";
 
       if (activeJatak && !awaitingBirthDetails) {
         var letter = activeJatak.name.trim().charAt(0).toUpperCase();
@@ -789,7 +799,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var ev = "Lagna: " + activeJatak.lagna + " • Rashi: " + activeJatak.rashi;
 
         var cleanLow = low.trim();
-        var isHiGreeting = /^(hi+|hii+|he+l+o+|hlo+|hy+|hey+|namaste+y?|namaskar|prana+m|om|har har mahadev|mahadev|bholenath|shambhu|kaise ho|kaise hain|kya ha+l|how are you|good morning|good evening|good afternoon|shubh prabhat|shubh ratri)\b/i.test(cleanLow) || q.indexOf("नमस्ते") !== -1 || q.indexOf("प्रणाम") !== -1 || q.indexOf("हर हर महादेव") !== -1;
+        var isHiGreeting = /^(hi+|hii+|he+l+o+|hlo+|hy+|hey+|namaste+y?|namaskar|prana+m|om|har har mahadev|mahadev|bholenath|shambhu|good morning|good evening|good afternoon|shubh prabhat|shubh ratri)\b/i.test(cleanLow) || /(kaise ho|kaise hai|kaise hain|kya ha+l|how are you|tum kaun|aap kaun|who are you|kya kar sakte)/i.test(cleanLow) || q.indexOf("नमस्ते") !== -1 || q.indexOf("प्रणाम") !== -1 || q.indexOf("हर हर महादेव") !== -1 || q.indexOf("कैसे हैं") !== -1 || q.indexOf("कैसे हो") !== -1;
         var isThanks = /^(thank|thanks|thank you|shukriya|dhanyawad|dhanyavad|ok|okay|theek hai|thik hai|achha|accha|bahut badhiya|nice|great)\b/i.test(cleanLow) || q.indexOf("धन्यवाद") !== -1 || q.indexOf("शुक्रिया") !== -1;
 
         if (festAns) {
@@ -888,8 +898,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       input.style.height = "auto";
       window.scrollTo(0, document.body.scrollHeight);
 
-      var geminiKey = "AQ.Ab8RN6I9Fd8DzMa-88znba8Ogps2vX6SSYZtk2X19BGkxEFVzg";
-      try { geminiKey = localStorage.getItem("brahmastra_gemini_key") || window.GEMINI_API_KEY || geminiKey; } catch (e) {}
+      var geminiKey = "";
+      try { geminiKey = (localStorage.getItem("brahmastra_gemini_key") || window.GEMINI_API_KEY || "").trim(); } catch (e) {}
 
       function finishWithMsg(finalMsg) {
         if (thinking.parentNode) thinking.parentNode.removeChild(thinking);
@@ -899,7 +909,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       if (geminiKey && activeJatak && !parsedBirth && !awaitingBirthDetails) {
-        var sysPrompt = "You are Mahadev's Brahmastra Jyotish AI — a serene, compassionate, deeply wise Vedic astrologer speaking as if Lord Shiva's divine cosmic wisdom is guiding the devotee directly. Reply in " + (appLang === "hi" ? "Hindi" : "natural, warm Hinglish") + ". Ground your answers in this Jatak's Sidereal Lahiri Kundli when relevant: Name=" + activeJatak.name + ", Lagna=" + activeJatak.lagna + ", Rashi=" + activeJatak.rashi + ", Nakshatra=" + activeJatak.nakshatra + ", DashaLord=" + activeJatak.dashaLord + ", Planets=" + JSON.stringify(activeJatak.planets) + ". IMPORTANT: If the user just says 'hi', 'hello', 'namaste', or casual greetings, do NOT dump their Lagna, Rashi, or planetary degrees—instead greet them warmly with 'Har Har Mahadev, " + activeJatak.name + "!', ask how they are doing, and gently invite what is on their mind. Always remember prior messages in this conversation and keep the tone attractive, reassuring, and personal.";
+        var sysPrompt = "You are Mahadev's Brahmastra Jyotish AI — a serene, compassionate, deeply wise Vedic astrologer speaking as if Lord Shiva's divine cosmic wisdom is guiding the devotee directly. Reply in " + (appLang === "hi" ? "Hindi" : "natural, warm Hinglish") + ". Ground your answers in this Jatak's Sidereal Lahiri Kundli when relevant: Name=" + activeJatak.name + ", Lagna=" + activeJatak.lagna + ", Rashi=" + activeJatak.rashi + ", Nakshatra=" + activeJatak.nakshatra + ", DashaLord=" + activeJatak.dashaLord + ", Planets=" + JSON.stringify(activeJatak.planets) + ". IMPORTANT: Talk naturally and interactively like a wise friend and guide. If the user greets you ('hi', 'helo', 'namaste', 'aap kaise hai') or chats casually, respond warmly with 'Har Har Mahadev, " + activeJatak.name + "!', ask how they are doing, and do NOT dump their Lagna/Rashi/degrees unless they ask. Always remember prior messages in this conversation.";
         var fullHist = chatsByUser[activeJatak.id] || [];
         var priorHist = fullHist.slice(Math.max(0, fullHist.length - 12), Math.max(0, fullHist.length - 2));
         var contents = [];
@@ -923,7 +933,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ contents: contents })
           }).then(function(r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
+            if (!r.ok) {
+              var err = new Error("HTTP " + r.status);
+              err.status = r.status;
+              throw err;
+            }
             return r.json();
           }).then(function(data) {
             var replyTxt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
@@ -937,18 +951,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           .then(function(replyTxt) {
             aiMsg.text = replyTxt;
             aiMsg.title = "Mahadev • " + activeJatak.name;
-            aiMsg.tag = "Gemini • " + activeJatak.lagnaSign;
+            aiMsg.tag = "Gemini Live";
             saveState();
             finishWithMsg(aiMsg);
           })
-          .catch(function() {
+          .catch(function(err) {
+            aiMsg.tag = (err && (err.status === 400 || err.status === 401 || err.status === 403))
+              ? "Local • Invalid Key"
+              : "Offline Local";
+            saveState();
             finishWithMsg(aiMsg);
           });
       } else {
+        if (!geminiKey && activeJatak && !parsedBirth && !awaitingBirthDetails) {
+          aiMsg.tag = "Local • Connect Gemini";
+          saveState();
+        }
         setTimeout(function() {
           finishWithMsg(aiMsg);
         }, 280);
       }
+    }
+
+    function openGeminiSetup() {
+      openProfileSheet();
+      setTimeout(function() {
+        var inp = document.getElementById("gemini-key-input");
+        if (inp) {
+          try { inp.value = localStorage.getItem("brahmastra_gemini_key") || ""; } catch (e) {}
+          inp.focus();
+        }
+      }, 60);
     }
 
     function saveGeminiKey() {
@@ -958,12 +991,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       try {
         if (val) {
           localStorage.setItem("brahmastra_gemini_key", val);
-          if (badge) badge.textContent = "Gemini + Local";
+          if (badge) badge.textContent = /^AIza/i.test(val) ? "Gemini Live ✓" : "Saved (Check AIza...)";
         } else {
           localStorage.removeItem("brahmastra_gemini_key");
-          if (badge) badge.textContent = "Gemini + Local";
+          if (badge) badge.textContent = "Local Fallback";
         }
       } catch (e) {}
+      syncHeaderAndPill();
     }
 
     function openProfileSheet() {
