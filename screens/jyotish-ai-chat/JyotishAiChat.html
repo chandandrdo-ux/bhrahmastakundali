@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>ब्रह्मास्त्र • Brahmastra AI Chat</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="fc3c2e8316873dee===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
@@ -136,7 +136,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Persistent Mahadev Cosmic Wallpaper -->
     <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0qc-zumcvMMrvQEF7yM4GZUeXVN2YIFsxEZCqtMgekf7Wwhbi8zZUjaJQmHx5uzc7ewdpOzl5nNsEcsFXuwjW6L4j2Clsv0IlHVxTmauqPFvyqpzY-OsZpmpLeIsQ8ouYmiMOKjyTNuI4PAmExsFLlM-ABK6P43Pdbhxn_3fpK-izNbtKX3vJzbw8qaSqFabjhuNEzXwgXriqJ60rVppkU5TzINeUyJLkdRB-GideaUI3VcRiGyAc2Wdc7XY" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt class="w-full h-full max-w-3xl object-cover object-center opacity-30" data-stitch-original-src="7e386a603883c657===../../images/mahadev_brahmastra.jpg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0qc-zumcvMMrvQEF7yM4GZUeXVN2YIFsxEZCqtMgekf7Wwhbi8zZUjaJQmHx5uzc7ewdpOzl5nNsEcsFXuwjW6L4j2Clsv0IlHVxTmauqPFvyqpzY-OsZpmpLeIsQ8ouYmiMOKjyTNuI4PAmExsFLlM-ABK6P43Pdbhxn_3fpK-izNbtKX3vJzbw8qaSqFabjhuNEzXwgXriqJ60rVppkU5TzINeUyJLkdRB-GideaUI3VcRiGyAc2Wdc7XY" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt class="w-full h-full max-w-3xl object-cover object-center opacity-30">
       <div class="absolute inset-0 bg-gradient-to-b from-dark-surface-container-low/65 via-dark-surface-container/45 to-dark-surface-container-lowest/75"></div>
     </div>
 
@@ -150,7 +150,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </svg>
 
       <div class="relative z-10 flex items-center gap-2.5">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ9gXwuK5tyaNr4OT7Mxp8zKHzq2jg3JJwbQ6uzmjjqr0QR8qVJpr2WhkfkGk7mjqf1eByqmATrtYOVap1csCc-l3ym1iY-bsryZFYdO7dSBLC9LS0ZB_FEpT_mLW4I_e6p9k5G9Uva6C3NJx3Y4FrgS85AVgDcHcYLgJnSY9MPl7fT3goLYhPC17RCF1xIx5HbGdoYIslEHbqXWzErOuNynNLNxcxkTn3IXO1BgfLZRevdAB9j08iTkE-qQ" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.AVATAR_FALLBACK;}" alt="Brahmastra AI" class="w-9 h-9 rounded-full object-cover border border-dark-primary shrink-0" data-stitch-original-src="e1144a5871d8baef===../../images/jyotish_ai_avatar.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ9gXwuK5tyaNr4OT7Mxp8zKHzq2jg3JJwbQ6uzmjjqr0QR8qVJpr2WhkfkGk7mjqf1eByqmATrtYOVap1csCc-l3ym1iY-bsryZFYdO7dSBLC9LS0ZB_FEpT_mLW4I_e6p9k5G9Uva6C3NJx3Y4FrgS85AVgDcHcYLgJnSY9MPl7fT3goLYhPC17RCF1xIx5HbGdoYIslEHbqXWzErOuNynNLNxcxkTn3IXO1BgfLZRevdAB9j08iTkE-qQ" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.AVATAR_FALLBACK;}" alt="Brahmastra AI" class="w-9 h-9 rounded-full object-cover border border-dark-primary shrink-0">
         <div>
           <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary leading-tight">Brahmastra AI</h1>
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant block">Developed by Saurabh</span>
@@ -162,6 +162,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-label-lg" aria-hidden="true">admin_panel_settings</span>
           <span>Master</span>
         </a>
+
+        <button id="online-mode-pill" type="button" onclick="openGeminiSetup()" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 bg-dark-surface-container border border-success/60 text-success font-label text-label-sm transition-colors duration-state-change">
+          <span id="online-mode-dot" class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+          <span id="online-mode-text">Online</span>
+        </button>
 
         <button id="lang-toggle-btn" type="button" onclick="toggleAppLang()" class="inline-flex items-center rounded-full px-3 py-1.5 bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">हिन्दी</button>
 
@@ -229,7 +234,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </g>
         </svg>
         <div class="relative w-full h-full rounded-xl overflow-hidden border-2 border-dark-primary bg-dark-surface-container-lowest">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0qc-zumcvMMrvQEF7yM4GZUeXVN2YIFsxEZCqtMgekf7Wwhbi8zZUjaJQmHx5uzc7ewdpOzl5nNsEcsFXuwjW6L4j2Clsv0IlHVxTmauqPFvyqpzY-OsZpmpLeIsQ8ouYmiMOKjyTNuI4PAmExsFLlM-ABK6P43Pdbhxn_3fpK-izNbtKX3vJzbw8qaSqFabjhuNEzXwgXriqJ60rVppkU5TzINeUyJLkdRB-GideaUI3VcRiGyAc2Wdc7XY" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Lord Shiva and Brahmastra Cosmic Jyotish" class="w-full h-full object-cover" data-stitch-original-src="7e386a603883c657===../../images/mahadev_brahmastra.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0qc-zumcvMMrvQEF7yM4GZUeXVN2YIFsxEZCqtMgekf7Wwhbi8zZUjaJQmHx5uzc7ewdpOzl5nNsEcsFXuwjW6L4j2Clsv0IlHVxTmauqPFvyqpzY-OsZpmpLeIsQ8ouYmiMOKjyTNuI4PAmExsFLlM-ABK6P43Pdbhxn_3fpK-izNbtKX3vJzbw8qaSqFabjhuNEzXwgXriqJ60rVppkU5TzINeUyJLkdRB-GideaUI3VcRiGyAc2Wdc7XY" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Lord Shiva and Brahmastra Cosmic Jyotish" class="w-full h-full object-cover">
           <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 240 320" aria-hidden="true">
             <g class="astrolabe-spin" style="transform-origin: 120px 68px;">
               <circle cx="120" cy="68" r="56" fill="none" stroke="#FFD99A" stroke-width="1.1" stroke-dasharray="3 6" opacity="0.7"></circle>
@@ -278,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section id="mahadev-chat-banner" class="hidden px-page-margin pt-3">
       <div class="relative overflow-hidden rounded-lg border border-dark-primary/60 bg-dark-surface-container-lowest p-3 flex items-center gap-3">
         <div class="relative w-14 h-14 rounded-full overflow-hidden border-2 border-dark-primary shrink-0">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0qc-zumcvMMrvQEF7yM4GZUeXVN2YIFsxEZCqtMgekf7Wwhbi8zZUjaJQmHx5uzc7ewdpOzl5nNsEcsFXuwjW6L4j2Clsv0IlHVxTmauqPFvyqpzY-OsZpmpLeIsQ8ouYmiMOKjyTNuI4PAmExsFLlM-ABK6P43Pdbhxn_3fpK-izNbtKX3vJzbw8qaSqFabjhuNEzXwgXriqJ60rVppkU5TzINeUyJLkdRB-GideaUI3VcRiGyAc2Wdc7XY" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Mahadev Darshan" class="w-full h-full object-cover object-top" data-stitch-original-src="7e386a603883c657===../../images/mahadev_brahmastra.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0qc-zumcvMMrvQEF7yM4GZUeXVN2YIFsxEZCqtMgekf7Wwhbi8zZUjaJQmHx5uzc7ewdpOzl5nNsEcsFXuwjW6L4j2Clsv0IlHVxTmauqPFvyqpzY-OsZpmpLeIsQ8ouYmiMOKjyTNuI4PAmExsFLlM-ABK6P43Pdbhxn_3fpK-izNbtKX3vJzbw8qaSqFabjhuNEzXwgXriqJ60rVppkU5TzINeUyJLkdRB-GideaUI3VcRiGyAc2Wdc7XY" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Mahadev Darshan" class="w-full h-full object-cover object-top">
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5">
@@ -624,6 +629,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       try { hasGemKey = !!(localStorage.getItem("brahmastra_gemini_key") || window.GEMINI_API_KEY); } catch (e) {}
       if (gemBtn) gemBtn.textContent = hasGemKey ? "Gemini Live" : "Connect Gemini";
       if (gemBadge) gemBadge.textContent = hasGemKey ? "Online + Fallback" : "Local Fallback";
+      if (typeof updateOnlineModePill === "function") updateOnlineModePill();
 
       if (activeJatak && !awaitingBirthDetails) {
         var letter = activeJatak.name.trim().charAt(0).toUpperCase();
@@ -799,34 +805,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var ev = "Lagna: " + activeJatak.lagna + " • Rashi: " + activeJatak.rashi;
 
         var cleanLow = low.trim();
-        var isHiGreeting = /^(hi+|hii+|he+l+o+|hlo+|hy+|hey+|namaste+y?|namaskar|prana+m|om|har har mahadev|mahadev|bholenath|shambhu|good morning|good evening|good afternoon|shubh prabhat|shubh ratri)\b/i.test(cleanLow) || /(kaise ho|kaise hai|kaise hain|kya ha+l|how are you|tum kaun|aap kaun|who are you|kya kar sakte)/i.test(cleanLow) || q.indexOf("नमस्ते") !== -1 || q.indexOf("प्रणाम") !== -1 || q.indexOf("हर हर महादेव") !== -1 || q.indexOf("कैसे हैं") !== -1 || q.indexOf("कैसे हो") !== -1;
+        var isHiGreeting = /^(hi+|hii+|he+l+o+|hlo+|hy+|hey+|namaste+y?|namaskar|prana+m|om|har har mahadev|mahadev|bholenath|shambhu|good morning|good evening|good afternoon|shubh prabhat|shubh ratri)\b/i.test(cleanLow) || /(kaise ho|kaise hai|kaise hain|kya ha+l|how\s*a+r+e*\w*\s*(u|you)|how\s*r\s*u|tum kaun|aap kaun|who are you|kya kar sakte)/i.test(cleanLow) || q.indexOf("नमस्ते") !== -1 || q.indexOf("प्रणाम") !== -1 || q.indexOf("हर हर महादेव") !== -1 || q.indexOf("कैसे हैं") !== -1 || q.indexOf("कैसे हो") !== -1;
         var isThanks = /^(thank|thanks|thank you|shukriya|dhanyawad|dhanyavad|ok|okay|theek hai|thik hai|achha|accha|bahut badhiya|nice|great)\b/i.test(cleanLow) || q.indexOf("धन्यवाद") !== -1 || q.indexOf("शुक्रिया") !== -1;
+
+        var ageMatch = /(age|umra|umar|kitne saal|kitni age|kitne baras|old am i|birthday|janmdin)/.test(low) || q.indexOf("उम्र") !== -1 || q.indexOf("आयु") !== -1;
+        var dobMatch = /(dob|birth|janm|janam|kab paida|time|samay|city|shehar|place|sthan|kahan)/.test(low) || q.indexOf("जन्म") !== -1;
+        var planetMatch = /(surya|sun|chandra|moon|mangal|mars|budh|mercury|guru|jupiter|shukra|venus|shani|saturn|rahu|ketu|grah|graha|planet)/.test(low);
 
         if (festAns) {
           title = appLang === "hi" ? "पंचांग व मुहूर्त" : "Panchang & Muhurta";
           tag = "10K BCE–10K CE";
           ans = festAns;
           ev = "Surya Siddhanta • Tithi Verified";
-        } else if (isHiGreeting && cleanLow.length <= 35) {
+        } else if (isHiGreeting && cleanLow.length <= 45) {
           title = appLang === "hi" ? "हर हर महादेव 🙏" : "Har Har Mahadev 🙏";
           tag = appLang === "hi" ? "महादेव संवाद" : "Mahadev Samvad";
           ans = appLang === "hi"
-            ? "हर हर महादेव, " + activeJatak.name + " जी! 🙏 मन शांत रखें—महादेव की कृपा से सब शुभ होगा। बताइए, आज आपके मन में क्या चल रहा है? आप जीवन, करियर, विवाह, परिवार या आज के दिन के बारे में कुछ भी सहज होकर पूछ सकते हैं।"
-            : "Har Har Mahadev, " + activeJatak.name + "! 🙏 Aapka swagat hai. Bataiye, aaj aapke man mein kya chal raha hai? Aap apne jeevan, career, parivar, ya kisi bhi uljhan ke baare mein dil khol kar pooch sakte hain.";
+            ? "हर हर महादेव, " + activeJatak.name + " जी! 🙏 मैं बिल्कुल ठीक हूँ और महादेव की कृपा से आपकी सहायता के लिए तैयार हूँ। बताइए, आज आपके मन में क्या प्रश्न है?"
+            : "Har Har Mahadev, " + activeJatak.name + "! 🙏 Main bilkul theek hoon aur aapki sahayata ke liye taiyar hoon. Bataiye, aaj aapke man mein kya prashn hai?";
           ev = activeJatak.name + " • " + (appLang === "hi" ? "संवाद सक्रिय" : "Samvad Active");
-        } else if (isThanks && cleanLow.length <= 30) {
+        } else if (isThanks && cleanLow.length <= 35) {
           title = appLang === "hi" ? "सदा सुखी रहें 🙏" : "Ashirwad 🙏";
           tag = appLang === "hi" ? "महादेव कृपा" : "Mahadev Kripa";
           ans = appLang === "hi"
             ? "सदा खुश और निश्चिंत रहें, " + activeJatak.name + " जी! जब भी कोई नया प्रश्न या दुविधा आए, मैं यहीं हूँ। हर हर महादेव! 🙏"
             : "Sada khush aur nishchint rahein, " + activeJatak.name + "! Jab bhi koi naya prashn ya duvidha aaye, main yahin hoon. Har Har Mahadev! 🙏";
           ev = activeJatak.name + " • " + (appLang === "hi" ? "शुभ आशीर्वाद" : "Shubh Ashirwad");
+        } else if (ageMatch && activeJatak.date) {
+          var bParts = activeJatak.date.split("-");
+          var nowD = new Date();
+          var bY = parseInt(bParts[0], 10), bM = parseInt(bParts[1], 10) - 1, bD = parseInt(bParts[2], 10);
+          var yrs = nowD.getFullYear() - bY;
+          var mos = nowD.getMonth() - bM;
+          if (nowD.getDate() < bD) mos--;
+          if (mos < 0) { yrs--; mos += 12; }
+          title = appLang === "hi" ? "आयु एवं जन्म गणना" : "Age & Birth Calculation";
+          ans = appLang === "hi"
+            ? activeJatak.name + " जी, आपकी जन्म तिथि (" + activeJatak.date + ") के अनुसार आपकी वर्तमान आयु लगभग " + yrs + " वर्ष " + mos + " माह है।"
+            : activeJatak.name + ", aapki janm tithi (" + activeJatak.date + ") ke anusaar aapki vartaman umra " + yrs + " saal " + mos + " mahine hai.";
+          ev = "DOB: " + activeJatak.date + " • " + (activeJatak.time || "") + " • " + (activeJatak.city || "");
+        } else if (dobMatch) {
+          title = appLang === "hi" ? "जन्म विवरण • " + activeJatak.name : "Birth Details • " + activeJatak.name;
+          ans = appLang === "hi"
+            ? "आपकी सेव कुंडली के अनुसार — नाम: " + activeJatak.name + ", जन्म तिथि: " + activeJatak.date + ", समय: " + activeJatak.time + ", स्थान: " + activeJatak.city + "। लग्न: " + activeJatak.lagna + "।"
+            : "Aapki saved Kundli ke anusaar — Naam: " + activeJatak.name + ", Janm Tithi: " + activeJatak.date + ", Samay: " + activeJatak.time + ", Shehar: " + activeJatak.city + ". Lagna: " + activeJatak.lagna + ".";
+          ev = activeJatak.date + " • " + activeJatak.time + " • " + activeJatak.city;
+        } else if (planetMatch) {
+          title = appLang === "hi" ? "नवग्रह स्थिति • " + activeJatak.name : "Graha Sthiti • " + activeJatak.name;
+          var p = activeJatak.planets;
+          ans = appLang === "hi"
+            ? activeJatak.name + " जी की कुंडली में मुख्य ग्रह स्थिति — सूर्य: " + p.surya + ", चंद्र: " + p.chandra + ", मंगल: " + p.mangal + ", बुध: " + p.budh + ", गुरु: " + p.guru + ", शुक्र: " + p.shukra + ", शनि: " + p.shani + ", राहु: " + p.rahu + ", केतु: " + p.ketu + "।"
+            : activeJatak.name + " ki Kundli mein mukhya graha — Surya: " + p.surya + ", Chandra: " + p.chandra + ", Mangal: " + p.mangal + ", Budh: " + p.budh + ", Guru: " + p.guru + ", Shukra: " + p.shukra + ", Shani: " + p.shani + ", Rahu: " + p.rahu + ", Ketu: " + p.ketu + ".";
+          ev = "Lagna: " + activeJatak.lagna + " • Dasha: " + activeJatak.dashaLord;
         } else if (/(shaadi|shadi|vivah|marriage|partner)/.test(low) || q.indexOf("शादी") !== -1 || q.indexOf("विवाह") !== -1) {
           title = appLang === "hi" ? "विवाह एवं सप्तम भाव" : "Vivah & 7th House";
           ans = appLang === "hi"
             ? activeJatak.name + " की " + activeJatak.lagnaSign + " लग्न कुंडली में शनि (" + activeJatak.planets.shani + ") और गुरु (" + activeJatak.planets.guru + ") विवाह योग को दिशा दे रहे हैं। शुक्र (" + activeJatak.planets.shukra + ") की अनुकूलता से 2026–2027 में शुभ योग बन रहे हैं।"
             : activeJatak.name + " ki " + activeJatak.lagnaSign + " Lagna Kundli mein Shani (" + activeJatak.planets.shani + ") aur Guru (" + activeJatak.planets.guru + ") vivah yog bana rahe hain. Shukra (" + activeJatak.planets.shukra + ") ke prabhav se 2026–2027 mein shubh yog hain.";
           ev = "Shani: " + activeJatak.planets.shani + " • Guru: " + activeJatak.planets.guru;
+        } else if (/(love|pyar|prem|relationship|girlfriend|boyfriend)/.test(low) || q.indexOf("प्यार") !== -1 || q.indexOf("प्रेम") !== -1) {
+          title = appLang === "hi" ? "प्रेम एवं शुक्र स्थिति" : "Love & Shukra Yoga";
+          ans = appLang === "hi"
+            ? activeJatak.name + " जी की कुंडली में शुक्र (" + activeJatak.planets.shukra + ") और चंद्र (" + activeJatak.planets.chandra + ") भावनात्मक जुड़ाव दर्शाते हैं। संवाद में धैर्य और स्पष्टता रखने से रिश्ते मधुर रहेंगे।"
+            : activeJatak.name + " ki Kundli mein Shukra (" + activeJatak.planets.shukra + ") aur Chandra (" + activeJatak.planets.chandra + ") prem aur bhavnatmak judav dikhate hain. Rishton mein dhairya aur vishwas se madhurta badhegi.";
+          ev = "Shukra: " + activeJatak.planets.shukra + " • Chandra: " + activeJatak.planets.chandra;
+        } else if (/(padhai|study|exam|education|college|school|vidya)/.test(low) || q.indexOf("पढ़ाई") !== -1 || q.indexOf("शिक्षा") !== -1) {
+          title = appLang === "hi" ? "शिक्षा एवं बुध-गुरु बल" : "Education & Vidya Yoga";
+          ans = appLang === "hi"
+            ? activeJatak.name + " जी की कुंडली में बुध (" + activeJatak.planets.budh + ") और गुरु (" + activeJatak.planets.guru + ") विद्या व एकाग्रता का कारक हैं। प्रातःकाल अध्ययन और गणेश स्तुति से परीक्षा व ज्ञान में उत्तम सफलता मिलेगी।"
+            : activeJatak.name + " ki Kundli mein Budh (" + activeJatak.planets.budh + ") aur Guru (" + activeJatak.planets.guru + ") vidya aur budhi ko bal de rahe hain. Subah ke samay padhai aur niyamit abhyas se safalta milegi.";
+          ev = "Budh: " + activeJatak.planets.budh + " • Guru: " + activeJatak.planets.guru;
         } else if (/(career|job|naukri|business|vyapar|work|promotion)/.test(low) || q.indexOf("करियर") !== -1 || q.indexOf("नौकरी") !== -1) {
           title = appLang === "hi" ? "करियर एवं कर्म भाव" : "Career & Karma Bhava";
           ans = appLang === "hi"
@@ -869,6 +917,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             ? activeJatak.name + " (" + activeJatak.lagnaSign + " लग्न, दशा स्वामी " + activeJatak.dashaLord + ") के लिए सबसे उत्तम उपाय: नित्य \"ॐ नमः शिवाय\" का 108 बार जप, गुरुवार को पीले फल/चने का दान, और माता-पिता का आशीर्वाद लेना है।"
             : activeJatak.name + " (" + activeJatak.lagnaSign + " Lagna, Dasha Swami " + activeJatak.dashaLord + ") ke liye saral upay: rozana \"Om Namah Shivaya\" 108 baar jap, Guruwar ko peela daan, aur Surya ko jal arpan karein.";
           ev = "Dasha Lord: " + activeJatak.dashaLord + " • Nakshatra: " + activeJatak.nakshatra;
+        } else if (/(aaj|today|din|muhurat|shubh|lucky|rashifal|forecast)/.test(low) || q.indexOf("आज") !== -1 || q.indexOf("राशिफल") !== -1) {
+          title = appLang === "hi" ? "आज का शुभ मार्गदर्शन" : "Today's Guidance";
+          ans = appLang === "hi"
+            ? activeJatak.name + " जी (" + activeJatak.rashiSign + " राशि), आज महादेव का स्मरण कर कार्य प्रारंभ करें। मुख्य कार्यों के लिए प्रातःकाल शुभ है; अनावश्यक वाद-विवाद से बचें। विस्तृत पंचांग के लिए नीचे 'Today' टैब देखें।"
+            : activeJatak.name + " (" + activeJatak.rashiSign + " Rashi), aaj Mahadev ka smaran karke kaam shuru karein. Subah ka samay naye kaam ke liye shubh hai. Detail Panchang ke liye neeche 'Today' tab dekhein.";
+          ev = "Rashi: " + activeJatak.rashi + " • Dasha: " + activeJatak.dashaLord;
         } else if (/(lagna|lagn|rashi|nakshatra|dasha)/.test(low) || q.indexOf("लग्न") !== -1 || q.indexOf("राशि") !== -1) {
           title = appLang === "hi" ? "लग्न, राशि एवं दशा" : "Lagna, Rashi & Dasha";
           ans = appLang === "hi"
@@ -877,8 +931,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         } else {
           title = appLang === "hi" ? "महादेव मार्गदर्शन • " + activeJatak.name : "Mahadev Guidance • " + activeJatak.name;
           ans = appLang === "hi"
-            ? "हर हर महादेव, " + activeJatak.name + " जी! आपकी कुंडली मेरे सामने है। कृपया अपना प्रश्न थोड़ा विस्तार से बताएं—जैसे करियर, विवाह, धन, स्वास्थ्य या किसी विशेष निर्णय के बारे में—ताकि मैं महादेव की कृपा और आपकी ग्रह-स्थिति के अनुसार सटीक मार्गदर्शन दे सकूँ।"
-            : "Har Har Mahadev, " + activeJatak.name + "! Aapki Kundli mere saamne hai. Kripya apna prashn thoda khul kar batayein—jaise Career, Vivah, Dhan, Health ya kisi vishesh faisle ke baare mein—taaki main aapki graha-sthiti ke anusaar sahi margdarshan de sakoon.";
+            ? "हर हर महादेव, " + activeJatak.name + " जी! ऑफलाइन मोड में आप अपनी उम्र, जन्म विवरण, ग्रह स्थिति, करियर, विवाह, धन, शिक्षा, स्वास्थ्य या उपाय पूछ सकते हैं। किसी भी ओपन-एंडेड प्रश्न के लिए ऊपर 'Online' / 'Connect Gemini' पर टैप करके Gemini Live जोड़ें।"
+            : "Har Har Mahadev, " + activeJatak.name + "! Offline mode mein aap apni Age, DOB/City, Graha Sthiti, Career, Shaadi, Dhan, Padhai, Health ya Upay pooch sakte hain. Kisi bhi open-ended sawal ke liye upar 'Online' par tap karke Gemini key save karein.";
         }
         aiMsg = { role: "ai", title: title, tag: tag, text: ans, evidence: ev };
         chatsByUser[activeJatak.id] = chatsByUser[activeJatak.id] || [];
@@ -1261,8 +1315,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (msg) { msg.textContent = "Galat ID. Sahi Client ID ya Master ID (140885) daalein."; msg.classList.remove("hidden"); }
     }
 
+    function updateOnlineModePill() {
+      var pill = document.getElementById("online-mode-pill");
+      var dot = document.getElementById("online-mode-dot");
+      var txt = document.getElementById("online-mode-text");
+      if (!pill || !dot || !txt) return;
+      var isOnline = typeof navigator === "undefined" ? true : navigator.onLine !== false;
+      var hasGemKey = false;
+      try { hasGemKey = !!(localStorage.getItem("brahmastra_gemini_key") || window.GEMINI_API_KEY); } catch (e) {}
+      if (isOnline) {
+        pill.className = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 bg-dark-surface-container border border-success/60 text-success font-label text-label-sm transition-colors duration-state-change";
+        dot.className = "w-2 h-2 rounded-full bg-success shrink-0";
+        txt.textContent = hasGemKey ? "Online • Gemini" : "Online";
+      } else {
+        pill.className = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 bg-dark-error-container/60 border border-dark-error text-dark-error font-label text-label-sm transition-colors duration-state-change";
+        dot.className = "w-2 h-2 rounded-full bg-dark-error shrink-0";
+        txt.textContent = "Offline";
+      }
+    }
+    window.addEventListener("online", updateOnlineModePill);
+    window.addEventListener("offline", updateOnlineModePill);
+    window.addEventListener("storage", updateOnlineModePill);
+
     initIdGate();
     applyChatLang();
+    updateOnlineModePill();
   </script>
 
 
