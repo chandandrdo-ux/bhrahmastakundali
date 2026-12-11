@@ -114,19 +114,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
     @keyframes slowOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes orbitCounter { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     .star-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
     .star-twinkle-delay { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
     .astrolabe-spin { animation: slowOrbit 48s linear infinite; transform-box: fill-box; transform-origin: center; }
-    .orbit-mercury { animation: slowOrbit 9s linear infinite; }
-    .orbit-venus { animation: slowOrbit 14s linear infinite; }
-    .orbit-moon { animation: slowOrbit 18s linear infinite; }
-    .orbit-mars { animation: slowOrbit 24s linear infinite; }
-    .orbit-jupiter { animation: slowOrbit 36s linear infinite; }
-    .orbit-saturn { animation: slowOrbit 52s linear infinite; }
-    .orbit-rahu { animation: orbitCounter 44s linear infinite; }
     .orrery-stage { perspective: 760px; }
-    .orrery-plane { transform: rotateX(56deg); transform-style: preserve-3d; transition: transform 150ms ease-out; }
+    .orrery-plane { transform: rotateX(46deg); transform-style: preserve-3d; }
+    .graha-ring { transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1); }
     .planet-sphere {
       border-radius: 9999px;
       box-shadow: inset -3px -3px 6px rgba(0,0,0,0.45), 0 0 10px rgba(255,186,70,0.45);
@@ -134,7 +127,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-dark-background text-dark-on-surface font-body antialiased">
-  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] w-full max-w-md lg:max-w-6xl mx-auto bg-dark-background flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Brahmand Contextual Header -->
     <header class="relative overflow-hidden bg-dark-surface-container-lowest border-b border-dark-outline-variant text-dark-on-surface px-page-margin pt-4 pb-4 flex flex-col gap-gutter-sm">
@@ -170,106 +163,143 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </header>
 
-    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+    <main class="px-page-margin pt-gutter-md flex flex-col lg:grid lg:grid-cols-2 lg:gap-6 lg:items-start gap-gutter-md">
+      <div class="flex flex-col gap-gutter-md">
 
       <!-- 3D Brahmand Universe Graha Orrery Card -->
       <article data-component-id="card-cosmic-orrery" data-component-type="card" data-component-variant="filled" class="w-full bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm overflow-hidden">
         <header class="flex items-center justify-between gap-2">
           <div>
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary">3D Brahmand Orbit • नवग्रह</h2>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-balance">Birth-time planetary alignment in space</p>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary text-balance">Brahmand Gochar Orbit • नवग्रह</h2>
+            <p id="orbit-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-balance">Exact birth-time &amp; yearly Sidereal positions</p>
           </div>
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">3D Universe</span>
+          <span id="orbit-year-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary bg-dark-surface-container border border-dark-outline-variant rounded-full px-2.5 py-0.5 tabular-nums shrink-0">Birth 1991</span>
         </header>
 
         <!-- 3D Perspective Space Stage -->
-        <div class="orrery-stage relative w-full h-56 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex items-center justify-center">
+        <div class="orrery-stage relative w-full h-60 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex items-center justify-center">
           <!-- Twinkling Stars -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 340 224" aria-hidden="true">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 340 240" aria-hidden="true">
             <circle cx="28" cy="28" r="1.4" fill="#FFD99A" class="star-twinkle"></circle>
             <circle cx="76" cy="46" r="1" fill="#D0BCFF" class="star-twinkle-delay"></circle>
             <circle cx="124" cy="22" r="1.5" fill="#F5B841" class="star-twinkle"></circle>
             <circle cx="212" cy="26" r="1.1" fill="#B9E4FF" class="star-twinkle-delay"></circle>
             <circle cx="294" cy="36" r="1.6" fill="#FFD99A" class="star-twinkle"></circle>
-            <circle cx="316" cy="168" r="1.2" fill="#D0BCFF" class="star-twinkle-delay"></circle>
-            <circle cx="42" cy="184" r="1.5" fill="#F5B841" class="star-twinkle"></circle>
-            <circle cx="170" cy="198" r="1" fill="#E0E1F7" class="star-twinkle-delay"></circle>
+            <circle cx="316" cy="184" r="1.2" fill="#D0BCFF" class="star-twinkle-delay"></circle>
+            <circle cx="42" cy="198" r="1.5" fill="#F5B841" class="star-twinkle"></circle>
+            <circle cx="170" cy="214" r="1" fill="#E0E1F7" class="star-twinkle-delay"></circle>
           </svg>
 
-          <!-- Tilted 3D Orbital Plane with All Revolving Navagraha -->
+          <!-- Tilted 3D Orbital Plane with All 9 Astronomical Graha Rings -->
           <div id="orrery-plane" class="orrery-plane relative w-52 h-52 flex items-center justify-center">
-            <!-- Outer Ecliptic Ring + Rahu/Ketu -->
-            <div class="absolute inset-0 rounded-full border border-dark-primary/35 border-dashed orbit-rahu">
-              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                <div class="w-2.5 h-2.5 planet-sphere bg-dark-secondary" title="Rahu"></div>
-                <span class="font-mono text-mono-sm text-dark-secondary">Ra</span>
-              </div>
-              <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <!-- 9. Ketu Ring (outermost dashed) -->
+            <div id="ring-ketu" class="graha-ring absolute inset-0 rounded-full border border-dark-outline-variant/40 border-dashed pointer-events-none">
+              <div class="absolute -top-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
                 <div class="w-2.5 h-2.5 planet-sphere bg-dark-on-surface-variant" title="Ketu"></div>
-                <span class="font-mono text-mono-sm text-dark-on-surface-variant">Ke</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface bg-dark-surface-container-lowest relative z-10 px-1 rounded leading-none">Ke</span>
               </div>
             </div>
 
-            <!-- Saturn Orbit -->
-            <div class="absolute inset-3 rounded-full border border-dark-secondary/35 orbit-saturn">
-              <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                <div class="relative w-4 h-4 planet-sphere bg-dark-on-surface-variant flex items-center justify-center" title="Saturn (Makara)">
-                  <div class="w-7 h-1.5 rounded-full border border-dark-primary/80 -rotate-12"></div>
+            <!-- 8. Rahu Ring -->
+            <div id="ring-rahu" class="graha-ring absolute inset-1 rounded-full border border-dark-secondary/35 border-dashed pointer-events-none">
+              <div class="absolute -top-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                <div class="w-2.5 h-2.5 planet-sphere bg-dark-secondary" title="Rahu"></div>
+                <span class="font-mono text-mono-sm text-dark-secondary bg-dark-surface-container-lowest relative z-10 px-1 rounded leading-none">Ra</span>
+              </div>
+            </div>
+
+            <!-- 7. Saturn Ring -->
+            <div id="ring-saturn" class="graha-ring absolute inset-3 rounded-full border border-dark-secondary/35 pointer-events-none">
+              <div class="absolute -top-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                <div class="relative w-3.5 h-3.5 planet-sphere bg-dark-on-surface-variant flex items-center justify-center" title="Saturn (Shani)">
+                  <div class="w-6 h-1 rounded-full border border-dark-primary/80 -rotate-12"></div>
                 </div>
-                <span class="font-mono text-mono-sm text-dark-on-surface">Sa</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface bg-dark-surface-container-lowest relative z-10 px-1 rounded leading-none">Sa</span>
               </div>
             </div>
 
-            <!-- Jupiter Orbit -->
-            <div class="absolute inset-7 rounded-full border border-dark-primary/35 orbit-jupiter">
-              <div class="absolute -top-2 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                <div class="w-4 h-4 planet-sphere bg-dark-primary" title="Jupiter (Karka)"></div>
-                <span class="font-mono text-mono-sm text-dark-on-surface">Ju</span>
+            <!-- 6. Jupiter Ring -->
+            <div id="ring-jupiter" class="graha-ring absolute inset-6 rounded-full border border-dark-primary/35 pointer-events-none">
+              <div class="absolute -top-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                <div class="w-3.5 h-3.5 planet-sphere bg-dark-primary" title="Jupiter (Guru)"></div>
+                <span class="font-mono text-mono-sm text-dark-primary bg-dark-surface-container-lowest relative z-10 px-1 rounded leading-none">Ju</span>
               </div>
             </div>
 
-            <!-- Mars Orbit -->
-            <div class="absolute inset-11 rounded-full border border-dark-error/35 orbit-mars">
-              <div class="absolute top-1/2 -right-2 -translate-y-1/2 flex flex-col items-center">
-                <div class="w-3.5 h-3.5 planet-sphere bg-dark-error" title="Mars (Mithuna)"></div>
-                <span class="font-mono text-mono-sm text-dark-on-surface">Ma</span>
+            <!-- 5. Mars Ring -->
+            <div id="ring-mars" class="graha-ring absolute inset-9 rounded-full border border-dark-error/35 pointer-events-none">
+              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                <div class="w-3 h-3 planet-sphere bg-dark-error" title="Mars (Mangal)"></div>
+                <span class="font-mono text-mono-sm text-dark-on-surface bg-dark-background relative z-10 px-1 rounded leading-none">Ma</span>
               </div>
             </div>
 
-            <!-- Moon Orbit -->
-            <div class="absolute inset-14 rounded-full border border-dark-tertiary/40 orbit-moon">
-              <div class="absolute top-1/2 -left-2 -translate-y-1/2 flex flex-col items-center">
-                <div class="w-3.5 h-3.5 planet-sphere bg-dark-tertiary" title="Moon (Vrishabha)"></div>
-                <span class="font-mono text-mono-sm text-dark-on-surface">Mo</span>
+            <!-- 4. Sun Ring -->
+            <div id="ring-sun" class="graha-ring absolute inset-12 rounded-full border border-dark-primary/55 pointer-events-none">
+              <div class="absolute -top-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                <div class="w-3.5 h-3.5 planet-sphere bg-dark-primary-container" title="Sun (Surya)"></div>
+                <span class="font-mono text-mono-sm text-dark-on-surface bg-dark-background relative z-10 px-1 rounded font-bold leading-none">Su</span>
               </div>
             </div>
 
-            <!-- Venus & Mercury Inner Orbits -->
-            <div class="absolute inset-16 rounded-full border border-dark-secondary/45 orbit-venus">
-              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                <div class="w-3 h-3 planet-sphere bg-dark-secondary" title="Venus (Mithuna)"></div>
-                <span class="font-mono text-mono-sm text-dark-on-surface">Ve</span>
+            <!-- 3. Venus Ring -->
+            <div id="ring-venus" class="graha-ring absolute rounded-full border border-dark-secondary/45 pointer-events-none" style="top:3.6rem;right:3.6rem;bottom:3.6rem;left:3.6rem;">
+              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                <div class="w-2.5 h-2.5 planet-sphere bg-dark-secondary" title="Venus (Shukra)"></div>
+                <span class="font-mono text-mono-sm text-dark-secondary bg-dark-surface-container-lowest relative z-10 px-1 rounded leading-none">Ve</span>
               </div>
             </div>
 
-            <div class="absolute inset-20 rounded-full border border-dark-primary/50 orbit-mercury">
-              <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                <div class="w-2.5 h-2.5 planet-sphere bg-dark-primary-container" title="Mercury (Mesha)"></div>
-                <span class="font-mono text-mono-sm text-dark-primary">Bu</span>
+            <!-- 2. Mercury Ring -->
+            <div id="ring-mercury" class="graha-ring absolute rounded-full border border-dark-primary/40 pointer-events-none" style="top:4.5rem;right:4.5rem;bottom:4.5rem;left:4.5rem;">
+              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                <div class="w-2.5 h-2.5 planet-sphere bg-dark-primary" title="Mercury (Budh)"></div>
+                <span class="font-mono text-mono-sm text-dark-on-surface bg-dark-surface-container-lowest relative z-10 px-1 rounded leading-none">Bu</span>
               </div>
             </div>
 
-            <!-- Glowing 3D Sun Center -->
-            <div class="w-8 h-8 rounded-full planet-sphere bg-dark-primary-container flex items-center justify-center z-10" title="Surya (Sun)">
-              <span class="font-mono text-mono-sm text-dark-on-primary-container font-bold">Su</span>
+            <!-- 1. Moon Ring -->
+            <div id="ring-moon" class="graha-ring absolute rounded-full border border-dark-tertiary/50 pointer-events-none" style="top:5.3rem;right:5.3rem;bottom:5.3rem;left:5.3rem;">
+              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5">
+                <div class="w-2.5 h-2.5 planet-sphere bg-dark-tertiary" title="Moon (Chandra)"></div>
+                <span class="font-mono text-mono-sm text-dark-tertiary bg-dark-surface-container-lowest relative z-10 px-1 rounded leading-none">Mo</span>
+              </div>
+            </div>
+
+            <!-- Center Lagna (Ascendant) Anchor -->
+            <div class="w-7 h-7 rounded-full planet-sphere bg-dark-surface-container border border-dark-primary flex items-center justify-center z-10" title="Janma Lagna">
+              <span id="orbit-lagna-center" class="font-mono text-mono-sm text-dark-primary font-bold">Lg</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive 3D Tilt Control -->
-        <div class="flex items-center justify-between gap-3">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">3D Orbit Tilt</span>
-          <input type="range" min="25" max="75" value="56" aria-label="Adjust 3D orbit tilt" oninput="document.getElementById(&#39;orrery-plane&#39;).style.transform=&#39;rotateX(&#39; + this.value + &#39;deg)&#39;" class="w-40 accent-accent cursor-pointer">
+        <!-- Gochar Year Scrubber Timeline -->
+        <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-2.5 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="orbit-year-display" data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">1991</span>
+              <span id="orbit-age-display" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums truncate">Janam Samay (Age 0)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 min-w-0">
+              <button type="button" onclick="stepOrbitYear(-1)" aria-label="Previous year" class="px-2 py-1 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm hover:border-dark-primary">-1</button>
+              <button type="button" onclick="resetOrbitToBirth()" class="px-2 py-1 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-label text-label-sm hover:border-dark-primary">Birth</button>
+              <button type="button" onclick="jumpOrbitToToday()" class="px-2 py-1 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-secondary font-label text-label-sm hover:border-dark-primary">Today</button>
+              <button type="button" onclick="stepOrbitYear(1)" aria-label="Next year" class="px-2 py-1 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-mono text-mono-sm hover:border-dark-primary">+1</button>
+              <button id="orbit-play-btn" type="button" onclick="toggleOrbitPlay()" aria-label="Play year timeline" class="px-2 py-1 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm inline-flex items-center gap-0.5">
+                <span id="orbit-play-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">play_arrow</span>
+              </button>
+            </div>
+          </div>
+          <input id="year-scrubber" type="range" min="1991" max="2081" value="1991" aria-label="Select Gochar Year" oninput="updateOrbitForYear(parseInt(this.value, 10))" class="w-full accent-accent cursor-pointer">
+        </div>
+
+        <!-- Critical Year / Gochar Alert Banner -->
+        <div id="critical-year-alert" class="rounded-md border border-dark-outline-variant bg-dark-surface-container px-3 py-2 flex items-start gap-2">
+          <span id="critical-alert-icon" class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">auto_awesome</span>
+          <div class="min-w-0">
+            <p id="critical-alert-title" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-primary">Janam Kundli • Base Alignment</p>
+            <p id="critical-alert-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Sabhi 9 Graha janam ke samay ki exact Sidereal position par sthit hain. Year badal kar Gochar dekhein.</p>
+          </div>
         </div>
       </article>
 
@@ -368,7 +398,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="kundli-pdf-cta-txt">Generate Kundli PDF Report</span>
         </button>
       </article>
+      </div>
 
+      <div class="flex flex-col gap-gutter-md">
       <!-- 9 Grahas Planetary Positions List -->
       <!-- COMPONENT: card-outlined -->
       <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
@@ -568,12 +600,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-accent text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
         <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tracking-wide">Developed by Saurabh</span>
       </div>
+      </div>
 
     </main>
 
     <!-- Janam Patrika PDF Report Sheet -->
     <div id="patrika-pdf-sheet" class="hidden fixed inset-0 z-50 bg-dark-surface-dim/85 flex items-end justify-center">
-      <div class="w-full max-w-md bg-dark-surface-container-low rounded-t-xl border-t border-dark-primary p-page-margin flex flex-col gap-3 max-h-[813px] overflow-y-auto" data-stitch-vh="max-h-[813px]===max-h-[92vh]">
+      <div class="w-full max-w-md lg:max-w-lg bg-dark-surface-container-low rounded-t-xl border-t border-dark-primary p-page-margin flex flex-col gap-3 max-h-[813px] overflow-y-auto" data-stitch-vh="max-h-[813px]===max-h-[92vh]">
         <div class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
           <div>
             <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary">Janam Patrika • PDF Report</h2>
@@ -612,7 +645,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Clean 3-Tab Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant">
-      <div class="max-w-md mx-auto grid grid-cols-3 h-16">
+      <div class="max-w-md lg:max-w-6xl mx-auto grid grid-cols-3 h-16">
         <a href="../jyotish-ai-chat/JyotishAiChat.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Ask AI</span>
@@ -670,12 +703,193 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    var ORBIT_RASHI_HI = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"];
+    var ORBIT_RASHI_EN = ["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrishchika","Dhanu","Makara","Kumbha","Meena"];
+
+    function computeSiderealForDate(year, month, day, hrUtc, lonDeg) {
+      var y = year, m = month;
+      if (m <= 2) { y -= 1; m += 12; }
+      var B = 2 - Math.floor(y / 100) + Math.floor(Math.floor(y / 100) / 4);
+      var jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + (hrUtc / 24.0) - 1524.5 + B;
+      var T = (jd - 2451545.0) / 36525.0;
+      var ayan = 23.926111 + 1.396971 * T;
+      var dDays = jd - 2451545.0;
+      var norm = function(deg) { return ((deg % 360) + 360) % 360; };
+
+      var lst = norm(280.46061837 + 360.98564736629 * dDays + (lonDeg || 75.7885));
+      var lagnaLon = norm(lst - ayan + 72);
+      var sunLon = norm(280.460 + 0.9856474 * dDays - ayan);
+      var moonLon = norm(218.316 + 13.176396 * dDays - ayan);
+
+      var grahaData = [
+        { id: "ring-sun", label: "Sun • सूर्य", sym: "सू", lon: sunLon, ret: false },
+        { id: "ring-moon", label: "Moon • चंद्र", sym: "चं", lon: moonLon, ret: false },
+        { id: "ring-mars", label: "Mars • मंगल", sym: "मं", lon: norm(355.433 + 0.5240207 * dDays - ayan), ret: false },
+        { id: "ring-mercury", label: "Mercury • बुध", sym: "बु", lon: norm(sunLon + 18 * Math.sin(dDays * 0.054)), ret: false },
+        { id: "ring-jupiter", label: "Jupiter • गुरु", sym: "गु", lon: norm(34.351 + 0.0830912 * dDays - ayan), ret: false },
+        { id: "ring-venus", label: "Venus • शुक्र", sym: "शु", lon: norm(sunLon + 32 * Math.cos(dDays * 0.028)), ret: false },
+        { id: "ring-saturn", label: "Saturn • शनि", sym: "श", lon: norm(50.077 + 0.0334597 * dDays - ayan), ret: true },
+        { id: "ring-rahu", label: "Rahu • राहु", sym: "रा", lon: norm(125.0445 - 0.0529538 * dDays - ayan), ret: true },
+        { id: "ring-ketu", label: "Ketu • केतु", sym: "के", lon: norm(125.0445 - 0.0529538 * dDays - ayan + 180), ret: true }
+      ];
+
+      return {
+        lagnaLon: lagnaLon,
+        lagnaIdx: Math.floor(lagnaLon / 30),
+        moonLon: moonLon,
+        moonIdx: Math.floor(moonLon / 30),
+        sunLon: sunLon,
+        grahaData: grahaData
+      };
+    }
+
+    window._activeJatakOrbit = {
+      birthYear: 1991,
+      birthMonth: 5,
+      birthDay: 15,
+      hrUtc: 5.0,
+      lonDeg: 75.7885,
+      lagnaLon: 104.37,
+      lagnaIdx: 3,
+      moonIdx: 1
+    };
+
+    var _orbitPlayTimer = null;
+
+    function updateOrbitForYear(targetYear) {
+      var ctx = window._activeJatakOrbit;
+      if (!ctx) return;
+      var yr = Math.max(ctx.birthYear, Math.min(ctx.birthYear + 90, targetYear));
+      var age = yr - ctx.birthYear;
+      var res = computeSiderealForDate(yr, ctx.birthMonth, ctx.birthDay, ctx.hrUtc, ctx.lonDeg);
+
+      for (var i = 0; i < res.grahaData.length; i++) {
+        var g = res.grahaData[i];
+        var ring = document.getElementById(g.id);
+        if (ring) {
+          var relAngle = ((g.lon - ctx.lagnaLon) % 360 + 360) % 360;
+          ring.style.transform = "rotate(" + relAngle.toFixed(1) + "deg)";
+          var sphere = ring.querySelector(".planet-sphere");
+          if (sphere) {
+            var rIdx = Math.floor(g.lon / 30);
+            sphere.title = g.label + " • " + ORBIT_RASHI_EN[rIdx] + " (" + Math.floor(g.lon % 30) + "°)";
+          }
+        }
+      }
+
+      var scrubber = document.getElementById("year-scrubber");
+      if (scrubber) scrubber.value = yr;
+      var yDisp = document.getElementById("orbit-year-display");
+      var aDisp = document.getElementById("orbit-age-display");
+      var yBadge = document.getElementById("orbit-year-badge");
+      if (yDisp) yDisp.textContent = yr;
+      if (aDisp) aDisp.textContent = age === 0 ? "Janam Samay (Age 0)" : "Gochar • Age " + age;
+      if (yBadge) yBadge.textContent = age === 0 ? ("Birth " + yr) : ("Gochar " + yr);
+
+      var saturnIdx = Math.floor(res.grahaData[6].lon / 30);
+      var jupIdx = Math.floor(res.grahaData[4].lon / 30);
+      var rahuIdx = Math.floor(res.grahaData[7].lon / 30);
+      var ketuIdx = Math.floor(res.grahaData[8].lon / 30);
+
+      var satFromMoon = ((saturnIdx - ctx.moonIdx + 12) % 12) + 1;
+      var jupFromMoon = ((jupIdx - ctx.moonIdx + 12) % 12) + 1;
+      var rahuFromMoon = ((rahuIdx - ctx.moonIdx + 12) % 12) + 1;
+      var ketuFromMoon = ((ketuIdx - ctx.moonIdx + 12) % 12) + 1;
+
+      var alertBox = document.getElementById("critical-year-alert");
+      var alertIcon = document.getElementById("critical-alert-icon");
+      var alertTitle = document.getElementById("critical-alert-title");
+      var alertDesc = document.getElementById("critical-alert-desc");
+      if (!alertBox || !alertTitle || !alertDesc) return;
+
+      if (age === 0) {
+        alertBox.className = "rounded-md border border-dark-outline-variant bg-dark-surface-container px-3 py-2 flex items-start gap-2";
+        if (alertIcon) { alertIcon.textContent = "auto_awesome"; alertIcon.className = "material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5"; }
+        alertTitle.className = "font-label text-label-lg text-dark-primary";
+        alertTitle.textContent = "Janam Kundli • Base Alignment (" + yr + ")";
+        alertDesc.textContent = "Sabhi 9 Graha janam ke samay ki exact Sidereal position par sthit hain. Slider ya Play se aage ke saal dekhein.";
+      } else if (satFromMoon === 12 || satFromMoon === 1 || satFromMoon === 2) {
+        var phase = satFromMoon === 12 ? "1st Charan (Uday)" : (satFromMoon === 1 ? "2nd Charan (Shikhar)" : "3rd Charan (Ast)");
+        alertBox.className = "rounded-md border border-dark-error/60 bg-dark-error/10 px-3 py-2 flex items-start gap-2";
+        if (alertIcon) { alertIcon.textContent = "warning"; alertIcon.className = "material-symbols-outlined text-title-md text-dark-error shrink-0 mt-0.5"; }
+        alertTitle.className = "font-label text-label-lg text-dark-error";
+        alertTitle.textContent = "Critical Year " + yr + " • Shani Sade Sati (" + phase + ")";
+        alertDesc.textContent = "Shani " + ORBIT_RASHI_HI[saturnIdx] + " mein gochar kar rahe hain. Dhairya, shram aur Hanuman/Shani upasana vishesh faldayi rahegi.";
+      } else if (satFromMoon === 4 || satFromMoon === 8) {
+        alertBox.className = "rounded-md border border-dark-primary/70 bg-dark-primary/10 px-3 py-2 flex items-start gap-2";
+        if (alertIcon) { alertIcon.textContent = "priority_high"; alertIcon.className = "material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5"; }
+        alertTitle.className = "font-label text-label-lg text-dark-primary";
+        alertTitle.textContent = "Critical Year " + yr + " • Shani Dhaiya (H" + satFromMoon + ")";
+        alertDesc.textContent = "Shani Janma Rashi se " + satFromMoon + "ve bhav (" + ORBIT_RASHI_HI[saturnIdx] + ") mein hain. Bade nirnay soch-samajh kar lein.";
+      } else if (rahuFromMoon === 1 || rahuFromMoon === 7 || ketuFromMoon === 1) {
+        alertBox.className = "rounded-md border border-dark-secondary/70 bg-dark-secondary/10 px-3 py-2 flex items-start gap-2";
+        if (alertIcon) { alertIcon.textContent = "bolt"; alertIcon.className = "material-symbols-outlined text-title-md text-dark-secondary shrink-0 mt-0.5"; }
+        alertTitle.className = "font-label text-label-lg text-dark-secondary";
+        alertTitle.textContent = "Turning Point " + yr + " • Rahu-Ketu Axis Transit";
+        alertDesc.textContent = "Rahu (" + ORBIT_RASHI_HI[rahuIdx] + ") aur Ketu (" + ORBIT_RASHI_HI[ketuIdx] + ") Janma Rashi axis par hain — badlav aur naye avsar ka samay.";
+      } else if (jupFromMoon === 2 || jupFromMoon === 5 || jupFromMoon === 7 || jupFromMoon === 9 || jupFromMoon === 11) {
+        alertBox.className = "rounded-md border border-dark-primary/50 bg-dark-surface-container px-3 py-2 flex items-start gap-2";
+        if (alertIcon) { alertIcon.textContent = "verified"; alertIcon.className = "material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5"; }
+        alertTitle.className = "font-label text-label-lg text-dark-primary";
+        alertTitle.textContent = "Shubh Gochar " + yr + " • Guru Anukool (H" + jupFromMoon + ")";
+        alertDesc.textContent = "Devguru Brihaspati " + ORBIT_RASHI_HI[jupIdx] + " mein shubh sthiti mein hain — unnati, gyan aur mangal karya ke liye uttam varsh.";
+      } else {
+        alertBox.className = "rounded-md border border-dark-outline-variant bg-dark-surface-container px-3 py-2 flex items-start gap-2";
+        if (alertIcon) { alertIcon.textContent = "public"; alertIcon.className = "material-symbols-outlined text-title-md text-dark-secondary shrink-0 mt-0.5"; }
+        alertTitle.className = "font-label text-label-lg text-dark-on-surface";
+        alertTitle.textContent = "Santulit Gochar • " + yr + " (Age " + age + ")";
+        alertDesc.textContent = "Shani " + ORBIT_RASHI_HI[saturnIdx] + " mein aur Guru " + ORBIT_RASHI_HI[jupIdx] + " mein sthit hain. Samanya aur sthir varsh.";
+      }
+    }
+
+    function stepOrbitYear(delta) {
+      var scrubber = document.getElementById("year-scrubber");
+      var cur = scrubber ? parseInt(scrubber.value, 10) : window._activeJatakOrbit.birthYear;
+      updateOrbitForYear(cur + delta);
+    }
+
+    function resetOrbitToBirth() {
+      if (_orbitPlayTimer) toggleOrbitPlay();
+      updateOrbitForYear(window._activeJatakOrbit.birthYear);
+    }
+
+    function jumpOrbitToToday() {
+      if (_orbitPlayTimer) toggleOrbitPlay();
+      var nowYr = new Date().getFullYear();
+      updateOrbitForYear(nowYr);
+    }
+
+    function toggleOrbitPlay() {
+      var icon = document.getElementById("orbit-play-icon");
+      if (_orbitPlayTimer) {
+        clearInterval(_orbitPlayTimer);
+        _orbitPlayTimer = null;
+        if (icon) icon.textContent = "play_arrow";
+        return;
+      }
+      if (icon) icon.textContent = "pause";
+      _orbitPlayTimer = setInterval(function() {
+        var scrubber = document.getElementById("year-scrubber");
+        var ctx = window._activeJatakOrbit;
+        if (!scrubber || !ctx) return;
+        var cur = parseInt(scrubber.value, 10);
+        var next = cur >= ctx.birthYear + 90 ? ctx.birthYear : cur + 1;
+        updateOrbitForYear(next);
+      }, 650);
+    }
+
     (function syncActiveJatak() {
       try {
         var raw = localStorage.getItem("grahasthiti_active_jatak");
-        if (!raw) return;
+        if (!raw) {
+          updateOrbitForYear(window._activeJatakOrbit.birthYear);
+          return;
+        }
         var j = JSON.parse(raw);
-        if (!j || !j.name || !j.date) return;
+        if (!j || !j.name || !j.date) {
+          updateOrbitForYear(window._activeJatakOrbit.birthYear);
+          return;
+        }
 
         var nameEl = document.getElementById("kundli-jatak-name");
         var metaEl = document.getElementById("kundli-jatak-meta");
@@ -683,20 +897,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (metaEl) metaEl.textContent = j.date + " • " + (j.time || "10:30") + " IST • " + (j.city || "Ujjain");
 
         var parts = j.date.split("-");
-        var y = parseInt(parts[0], 10) || 1991;
-        var m = parseInt(parts[1], 10) || 5;
-        var d = parseInt(parts[2], 10) || 15;
+        var birthYear = parseInt(parts[0], 10) || 1991;
+        var birthMonth = parseInt(parts[1], 10) || 5;
+        var birthDay = parseInt(parts[2], 10) || 15;
         var tParts = (j.time || "10:30").split(":");
         var hrUtc = (parseInt(tParts[0], 10) || 10) + (parseInt(tParts[1], 10) || 30) / 60 - 5.5;
-        if (m <= 2) { y -= 1; m += 12; }
-        var B = 2 - Math.floor(y / 100) + Math.floor(Math.floor(y / 100) / 4);
-        var jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + (hrUtc / 24.0) - 1524.5 + B;
-        var T = (jd - 2451545.0) / 36525.0;
-        var ayan = 23.926111 + 1.396971 * T;
-        var dDays = jd - 2451545.0;
-        var norm = function(deg) { return ((deg % 360) + 360) % 360; };
+        var lonDeg = j.lon || 75.7885;
 
-        var rashiEn = ["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrishchika","Dhanu","Makara","Kumbha","Meena"];
+        var norm = function(deg) { return ((deg % 360) + 360) % 360; };
+        var rashiEn = ORBIT_RASHI_EN;
+        var rashiHi = ORBIT_RASHI_HI;
         var naksEn = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
         var fmtDms = function(deg) {
           var s = norm(deg) % 30;
@@ -706,27 +916,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return (dd < 10 ? "0" : "") + dd + "°" + (mm < 10 ? "0" : "") + mm + "'" + (ss < 10 ? "0" : "") + ss + "\"";
         };
 
-        var lst = norm(280.46061837 + 360.98564736629 * dDays + (j.lon || 75.7885));
-        var lagnaLon = norm(lst - ayan + 72);
-        var lagnaIdx = Math.floor(lagnaLon / 30);
-        var sunLon = norm(280.460 + 0.9856474 * dDays - ayan);
-        var moonLon = norm(218.316 + 13.176396 * dDays - ayan);
-        var moonIdx = Math.floor(moonLon / 30);
+        var sid = computeSiderealForDate(birthYear, birthMonth, birthDay, hrUtc, lonDeg);
+        var lagnaLon = sid.lagnaLon;
+        var lagnaIdx = sid.lagnaIdx;
+        var moonLon = sid.moonLon;
+        var moonIdx = sid.moonIdx;
         var moonNakIdx = Math.floor(moonLon / (360 / 27));
         var moonPada = Math.floor((moonLon % (360 / 27)) / (360 / 108)) + 1;
-        var rashiHi = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"];
+        var grahaData = sid.grahaData;
 
-        var grahaData = [
-          { label: "Sun • सूर्य", sym: "सू", lon: sunLon, ret: false },
-          { label: "Moon • चंद्र", sym: "चं", lon: moonLon, ret: false },
-          { label: "Mars • मंगल", sym: "मं", lon: norm(355.433 + 0.5240207 * dDays - ayan), ret: false },
-          { label: "Mercury • बुध", sym: "बु", lon: norm(sunLon + 18 * Math.sin(dDays * 0.054)), ret: false },
-          { label: "Jupiter • गुरु", sym: "गु", lon: norm(34.351 + 0.0830912 * dDays - ayan), ret: false },
-          { label: "Venus • शुक्र", sym: "शु", lon: norm(sunLon + 32 * Math.cos(dDays * 0.028)), ret: false },
-          { label: "Saturn • शनि", sym: "श", lon: norm(50.077 + 0.0334597 * dDays - ayan), ret: true },
-          { label: "Rahu • राहु", sym: "रा", lon: norm(125.0445 - 0.0529538 * dDays - ayan), ret: true },
-          { label: "Ketu • केतु", sym: "के", lon: norm(125.0445 - 0.0529538 * dDays - ayan + 180), ret: true }
-        ];
+        window._activeJatakOrbit = {
+          birthYear: birthYear,
+          birthMonth: birthMonth,
+          birthDay: birthDay,
+          hrUtc: hrUtc,
+          lonDeg: lonDeg,
+          lagnaLon: lagnaLon,
+          lagnaIdx: lagnaIdx,
+          moonIdx: moonIdx
+        };
+        var scrubber = document.getElementById("year-scrubber");
+        if (scrubber) {
+          scrubber.min = birthYear;
+          scrubber.max = birthYear + 90;
+          scrubber.value = birthYear;
+        }
+        updateOrbitForYear(birthYear);
 
         var placements = {};
         for (var gi = 0; gi < grahaData.length; gi++) {
