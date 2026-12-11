@@ -132,10 +132,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 </head>
 <body class="bg-dark-background text-dark-on-surface font-body antialiased" data-offline-engine="true">
-  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col pb-40 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] w-full max-w-md lg:max-w-6xl mx-auto bg-dark-background flex flex-col pb-40 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Subtle Mahadev Chat Wallpaper -->
+    <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDKvV0X8vngcfvRLKgF5XOlfc8AtWSgvcrk-1wZgImiVoNGEEricOs7OAT00nw9JDVKincVNzqU7BjQhjNZC72rbFTFWUChYBJPTmgZAEJAg9MQHcXEPhDPLDJ5sq6Lknd-o9DPBk07ZVRxoTXCMwtnGQLXUx_Df7CA9V5qwDt9uCkHMMHZ6f2-zMSprWNBLNBgZc5v4tsk6pUmJL_O-e0zwg21h1QOm0lfKr7AayureyiF6cx3xahHPTQAIg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt class="w-full h-full max-w-2xl object-cover object-center opacity-20" data-stitch-original-src="89f65c3eaba1cb86===../../images/mahadev_brahmastra.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-background/75 via-dark-background/55 to-dark-background/85"></div>
+    </div>
 
     <!-- Minimal High-Contrast Cosmic Top Bar -->
-    <header class="relative overflow-hidden bg-dark-surface-container-lowest border-b border-dark-outline-variant px-page-margin pt-3.5 pb-3 flex items-center justify-between gap-2">
+    <header class="relative z-10 overflow-hidden bg-dark-surface-container-lowest/90 border-b border-dark-outline-variant px-page-margin pt-3.5 pb-3 flex items-center justify-between gap-2">
       <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 68" aria-hidden="true">
         <circle cx="38" cy="18" r="1.3" fill="#FFD99A" class="star-twinkle"></circle>
         <circle cx="165" cy="14" r="1" fill="#D0BCFF" class="star-twinkle-delay"></circle>
@@ -144,7 +150,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </svg>
 
       <div class="relative z-10 flex items-center gap-2.5">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBLx6_xCZK9jlz4AHu4yXW4qZb7kuwEsTnhghAMmrGaXvS49j0JBDaPkoZxxUWJxkSdCYphqubECbkVEHp20KoTJhw4FekK6dsMnjWqhUnPW5mHwW2j_6h_9iv4HqxZ_zQoBiE0Ua-BYCHX56Qc-IPm-pp5OHkO7OR2Ib5aVgY0XzJ7de3YakDuC_RdnPKjf2RvYFmGxxiZiAAwMog-jeqmnkC3WfJC0_iOltHPUFJ8Lr4tFkpmuAdlSIRHw" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.AVATAR_FALLBACK;}" alt="Brahmastra AI" class="w-9 h-9 rounded-full object-cover border border-dark-primary shrink-0" data-stitch-original-src="6ab9ce33fd441589===../../images/jyotish_ai_avatar.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ9gXwuK5tyaNr4OT7Mxp8zKHzq2jg3JJwbQ6uzmjjqr0QR8qVJpr2WhkfkGk7mjqf1eByqmATrtYOVap1csCc-l3ym1iY-bsryZFYdO7dSBLC9LS0ZB_FEpT_mLW4I_e6p9k5G9Uva6C3NJx3Y4FrgS85AVgDcHcYLgJnSY9MPl7fT3goLYhPC17RCF1xIx5HbGdoYIslEHbqXWzErOuNynNLNxcxkTn3IXO1BgfLZRevdAB9j08iTkE-qQ" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.AVATAR_FALLBACK;}" alt="Brahmastra AI" class="w-9 h-9 rounded-full object-cover border border-dark-primary shrink-0" data-stitch-original-src="e1144a5871d8baef===../../images/jyotish_ai_avatar.jpg">
         <div>
           <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary leading-tight">Brahmastra AI</h1>
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant block">Developed by Saurabh</span>
@@ -171,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <!-- Simple First-Time ID Gate (140885 = Master, Client ID = Chat) -->
-    <section id="id-login-bar" class="hidden px-page-margin pt-3">
+    <section id="id-login-bar" class="hidden relative z-10 px-page-margin pt-3">
       <div class="bg-dark-surface-container-lowest border border-dark-primary rounded-md p-3 flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">ACCESS ID • 140885 (Master) ya Client ID</span>
@@ -187,8 +193,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
+    <div class="relative z-10 flex flex-col lg:grid lg:grid-cols-12 lg:gap-6 lg:px-page-margin lg:pt-4 lg:items-start flex-1">
+      <div class="lg:col-span-5 flex flex-col lg:sticky lg:top-4">
     <!-- Active User Selector Pill (Clean, Spacious, High-Contrast) -->
-    <div class="px-page-margin pt-3">
+    <div class="px-page-margin pt-3 lg:px-0 lg:pt-0">
       <button type="button" onclick="openProfileSheet()" class="w-full bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary rounded-md px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors duration-state-change">
         <div class="flex items-center gap-3 min-w-0">
           <span id="asking-avatar" class="w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary font-title text-title-md inline-flex items-center justify-center shrink-0">S</span>
@@ -221,7 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </g>
         </svg>
         <div class="relative w-full h-full rounded-xl overflow-hidden border-2 border-dark-primary bg-dark-surface-container-lowest">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC14Ck2Ws5I5LyGy2Sk3b6Pi8cDuxbltR1YKGVayQz0IXnfQMTFhokcNcoSSUD9sAGFvy2B3PeoDDoRXXhGZ4H5ZXnN18n-0myLokDO3f8Z9SEVC6x7DACNN4Wpw-jb_GBOXdN6He1MUtNr49697eojexK59HTUIfzJIcP9CNfk4fkxdF9LKFWd4KTVDvydJHgeO1XpfwD_YXltRu6urMqx7ZFThara08J-d0Pb25zV7PMSBaaZ7TvNNzQjdk0" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Lord Shiva and Brahmastra Cosmic Jyotish" class="w-full h-full object-cover" data-stitch-original-src="f970600e93743c1c===../../images/mahadev_brahmastra.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDKvV0X8vngcfvRLKgF5XOlfc8AtWSgvcrk-1wZgImiVoNGEEricOs7OAT00nw9JDVKincVNzqU7BjQhjNZC72rbFTFWUChYBJPTmgZAEJAg9MQHcXEPhDPLDJ5sq6Lknd-o9DPBk07ZVRxoTXCMwtnGQLXUx_Df7CA9V5qwDt9uCkHMMHZ6f2-zMSprWNBLNBgZc5v4tsk6pUmJL_O-e0zwg21h1QOm0lfKr7AayureyiF6cx3xahHPTQAIg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Lord Shiva and Brahmastra Cosmic Jyotish" class="w-full h-full object-cover" data-stitch-original-src="89f65c3eaba1cb86===../../images/mahadev_brahmastra.jpg">
           <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 240 320" aria-hidden="true">
             <g class="astrolabe-spin" style="transform-origin: 120px 68px;">
               <circle cx="120" cy="68" r="56" fill="none" stroke="#FFD99A" stroke-width="1.1" stroke-dasharray="3 6" opacity="0.7"></circle>
@@ -270,7 +278,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section id="mahadev-chat-banner" class="hidden px-page-margin pt-3">
       <div class="relative overflow-hidden rounded-lg border border-dark-primary/60 bg-dark-surface-container-lowest p-3 flex items-center gap-3">
         <div class="relative w-14 h-14 rounded-full overflow-hidden border-2 border-dark-primary shrink-0">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC14Ck2Ws5I5LyGy2Sk3b6Pi8cDuxbltR1YKGVayQz0IXnfQMTFhokcNcoSSUD9sAGFvy2B3PeoDDoRXXhGZ4H5ZXnN18n-0myLokDO3f8Z9SEVC6x7DACNN4Wpw-jb_GBOXdN6He1MUtNr49697eojexK59HTUIfzJIcP9CNfk4fkxdF9LKFWd4KTVDvydJHgeO1XpfwD_YXltRu6urMqx7ZFThara08J-d0Pb25zV7PMSBaaZ7TvNNzQjdk0" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Mahadev Darshan" class="w-full h-full object-cover object-top" data-stitch-original-src="f970600e93743c1c===../../images/mahadev_brahmastra.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDKvV0X8vngcfvRLKgF5XOlfc8AtWSgvcrk-1wZgImiVoNGEEricOs7OAT00nw9JDVKincVNzqU7BjQhjNZC72rbFTFWUChYBJPTmgZAEJAg9MQHcXEPhDPLDJ5sq6Lknd-o9DPBk07ZVRxoTXCMwtnGQLXUx_Df7CA9V5qwDt9uCkHMMHZ6f2-zMSprWNBLNBgZc5v4tsk6pUmJL_O-e0zwg21h1QOm0lfKr7AayureyiF6cx3xahHPTQAIg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Mahadev Darshan" class="w-full h-full object-cover object-top" data-stitch-original-src="89f65c3eaba1cb86===../../images/mahadev_brahmastra.jpg">
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5">
@@ -283,8 +291,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
+      </div>
     <!-- Chat Thread (Large, High-Contrast Typography) -->
-    <main id="chat-thread" class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md flex-1"></main>
+    <main id="chat-thread" class="px-page-margin pt-gutter-md lg:px-0 lg:pt-0 lg:col-span-7 flex flex-col gap-gutter-md flex-1"></main>
+    </div>
 
     <!-- Switch Profile & + New User Bottom Sheet (Matches Reference App) -->
     <div id="profile-sheet" class="hidden fixed inset-0 z-40 bg-dark-surface-dim/80 flex items-end justify-center">
@@ -339,7 +349,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Simple Quick Prompts + Chat Input Bar -->
     <div class="fixed bottom-16 left-0 right-0 z-20 bg-dark-background border-t border-dark-outline-variant px-page-margin py-2.5">
-      <div class="max-w-md mx-auto flex flex-col gap-2">
+      <div class="max-w-md lg:max-w-6xl mx-auto flex flex-col gap-2">
         <div id="quick-chips-row" class="flex items-center gap-2 overflow-x-auto pb-0.5">
           <button type="button" onclick="askQuick(&#39;Saurabh, 14 Aug 1982, 03:30 PM, Kanpur&#39;)" class="shrink-0 rounded-full px-3.5 py-1.5 bg-dark-surface-container-low border border-dark-primary text-dark-primary font-label text-label-lg hover:bg-dark-surface-container">+ Demo: Saurabh (1982)</button>
           <button type="button" onclick="askQuick(&#39;Mera Lagna aur Rashi kya hai?&#39;)" class="shrink-0 rounded-full px-3.5 py-1.5 bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container">Mera Lagna?</button>
@@ -361,7 +371,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Clean 3-Tab Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant">
-      <div class="max-w-md mx-auto grid grid-cols-3 h-16">
+      <div class="max-w-md lg:max-w-6xl mx-auto grid grid-cols-3 h-16">
         <a href="../jyotish-ai-chat/JyotishAiChat.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-primary bg-dark-surface-container-low">
           <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">chat</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Ask AI</span>
@@ -379,7 +389,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="f970600e93743c1c===../../images/mahadev_brahmastra.jpg">
+  <script data-stitch-original-script="89f65c3eaba1cb86===../../images/mahadev_brahmastra.jpg">
     var RASHIS = ["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrishchika","Dhanu","Makara","Kumbha","Meena"];
     var NAKSHATRAS = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
     var DASHA_LORDS = ["Ketu","Shukra","Surya","Chandra","Mangal","Rahu","Guru","Shani","Budh"];
@@ -647,7 +657,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         aWrap.innerHTML =
           '<div class="flex items-center justify-between gap-2">' +
             '<span class="font-label text-label-lg text-dark-primary flex items-center gap-2">' +
-              '<img src="https://lh3.googleusercontent.com/aida/ALJJyrC14Ck2Ws5I5LyGy2Sk3b6Pi8cDuxbltR1YKGVayQz0IXnfQMTFhokcNcoSSUD9sAGFvy2B3PeoDDoRXXhGZ4H5ZXnN18n-0myLokDO3f8Z9SEVC6x7DACNN4Wpw-jb_GBOXdN6He1MUtNr49697eojexK59HTUIfzJIcP9CNfk4fkxdF9LKFWd4KTVDvydJHgeO1XpfwD_YXltRu6urMqx7ZFThara08J-d0Pb25zV7PMSBaaZ7TvNNzQjdk0" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Mahadev" class="w-8 h-8 rounded-full object-cover object-top border border-dark-primary">' +
+              '<img src="https://lh3.googleusercontent.com/aida/ALJJyrDDKvV0X8vngcfvRLKgF5XOlfc8AtWSgvcrk-1wZgImiVoNGEEricOs7OAT00nw9JDVKincVNzqU7BjQhjNZC72rbFTFWUChYBJPTmgZAEJAg9MQHcXEPhDPLDJ5sq6Lknd-o9DPBk07ZVRxoTXCMwtnGQLXUx_Df7CA9V5qwDt9uCkHMMHZ6f2-zMSprWNBLNBgZc5v4tsk6pUmJL_O-e0zwg21h1QOm0lfKr7AayureyiF6cx3xahHPTQAIg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=window.MAHADEV_FALLBACK;}" alt="Mahadev" class="w-8 h-8 rounded-full object-cover object-top border border-dark-primary">' +
               '<span class="ai-title"></span>' +
             '</span>' +
             '<span class="ai-tag font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"></span>' +
