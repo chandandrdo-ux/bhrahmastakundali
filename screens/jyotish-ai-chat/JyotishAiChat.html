@@ -789,7 +789,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var ev = "Lagna: " + activeJatak.lagna + " • Rashi: " + activeJatak.rashi;
 
         var cleanLow = low.trim();
-        var isHiGreeting = /^(hi+|hii+|hello+|hey+|namaste|namaskar|pranam|om|har har mahadev|mahadev|bholenath|shambhu|kaise ho|kya haal|how are you|good morning|good evening|good afternoon|shubh prabhat|shubh ratri)\b/i.test(cleanLow) || q.indexOf("नमस्ते") !== -1 || q.indexOf("प्रणाम") !== -1 || q.indexOf("हर हर महादेव") !== -1;
+        var isHiGreeting = /^(hi+|hii+|he+l+o+|hlo+|hy+|hey+|namaste+y?|namaskar|prana+m|om|har har mahadev|mahadev|bholenath|shambhu|kaise ho|kaise hain|kya ha+l|how are you|good morning|good evening|good afternoon|shubh prabhat|shubh ratri)\b/i.test(cleanLow) || q.indexOf("नमस्ते") !== -1 || q.indexOf("प्रणाम") !== -1 || q.indexOf("हर हर महादेव") !== -1;
         var isThanks = /^(thank|thanks|thank you|shukriya|dhanyawad|dhanyavad|ok|okay|theek hai|thik hai|achha|accha|bahut badhiya|nice|great)\b/i.test(cleanLow) || q.indexOf("धन्यवाद") !== -1 || q.indexOf("शुक्रिया") !== -1;
 
         if (festAns) {
