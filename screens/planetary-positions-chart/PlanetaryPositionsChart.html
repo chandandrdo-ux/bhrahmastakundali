@@ -1,10 +1,7 @@
 <!DOCTYPE html><html lang="en" class="dark"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0F1222">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <title>ब्रह्मास्त्र • Brahmastra AI Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planetary Positions &amp; Chart — Brahmastra</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="fc3c2e8316873dee===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -106,6 +103,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Rozha+One&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
@@ -116,232 +114,501 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
     @keyframes slowOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes reverseOrbit { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    @keyframes brahmastraShimmer { 0%, 100% { opacity: 0.35; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.1); } }
-    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes orbitCounter { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     .star-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
     .star-twinkle-delay { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
-    .astrolabe-spin { animation: slowOrbit 24s linear infinite; transform-box: fill-box; transform-origin: center; }
-    .brahmand-reverse { animation: reverseOrbit 32s linear infinite; transform-box: fill-box; transform-origin: center; }
-    .brahmastra-glow { animation: brahmastraShimmer 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .msg-enter { animation: fadeSlideUp 250ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+    .astrolabe-spin { animation: slowOrbit 48s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .orbit-mercury { animation: slowOrbit 9s linear infinite; }
+    .orbit-venus { animation: slowOrbit 14s linear infinite; }
+    .orbit-moon { animation: slowOrbit 18s linear infinite; }
+    .orbit-mars { animation: slowOrbit 24s linear infinite; }
+    .orbit-jupiter { animation: slowOrbit 36s linear infinite; }
+    .orbit-saturn { animation: slowOrbit 52s linear infinite; }
+    .orbit-rahu { animation: orbitCounter 44s linear infinite; }
+    .orrery-stage { perspective: 760px; }
+    .orrery-plane { transform: rotateX(56deg); transform-style: preserve-3d; transition: transform 150ms ease-out; }
+    .planet-sphere {
+      border-radius: 9999px;
+      box-shadow: inset -3px -3px 6px rgba(0,0,0,0.45), 0 0 10px rgba(255,186,70,0.45);
+    }
   </style>
 </head>
-<body class="bg-dark-background text-dark-on-surface font-body antialiased" data-offline-engine="true">
-  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col pb-40 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+<body class="bg-dark-background text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-    <!-- Minimal High-Contrast Cosmic Top Bar -->
-    <header class="relative overflow-hidden bg-dark-surface-container-lowest border-b border-dark-outline-variant px-page-margin pt-3.5 pb-3 flex items-center justify-between gap-2">
-      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 68" aria-hidden="true">
-        <circle cx="38" cy="18" r="1.3" fill="#FFD99A" class="star-twinkle"></circle>
-        <circle cx="165" cy="14" r="1" fill="#D0BCFF" class="star-twinkle-delay"></circle>
-        <circle cx="285" cy="22" r="1.4" fill="#F5B841" class="star-twinkle"></circle>
-        <circle cx="355" cy="48" r="1.2" fill="#B9E4FF" class="star-twinkle-delay"></circle>
+    <!-- Brahmand Contextual Header -->
+    <header class="relative overflow-hidden bg-dark-surface-container-lowest border-b border-dark-outline-variant text-dark-on-surface px-page-margin pt-4 pb-4 flex flex-col gap-gutter-sm">
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 84" aria-hidden="true">
+        <circle cx="88" cy="16" r="1.2" fill="#FFD99A" class="star-twinkle"></circle>
+        <circle cx="195" cy="22" r="1.4" fill="#D0BCFF" class="star-twinkle-delay"></circle>
+        <circle cx="290" cy="14" r="1.5" fill="#F5B841" class="star-twinkle"></circle>
+        <circle cx="352" cy="64" r="1.2" fill="#B9E4FF" class="star-twinkle-delay"></circle>
       </svg>
-
-      <div class="relative z-10 flex items-center gap-2.5">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHD8oex2TsV3tH3Gqof9C1OH3Rar1WQLfnddFUOXXlWx46CEua8AEulJet2V52wSzxZPMAFP72vA1666O5-9PoEOC7GbATvlS7ANoESPVHmwHNlHY4sUPHePtNKObjTILwjTgzaQTk8mSH8sGsOfpXI6vBGi_8rgeRqFRaw1W7yMgEOSSeXqRWTKoHK2SBNT8d8LXry_6GVssnS8h3pALAI1LvKnV2HvuWIUTJTrOXw3b-LA_LOz9D7thZ8g" alt="Brahmastra AI" class="w-9 h-9 rounded-full object-cover border border-dark-primary shrink-0" data-stitch-original-src="8043049b77b77d4d===../../images/jyotish_ai_avatar.jpg">
-        <div>
-          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary leading-tight">Brahmastra AI</h1>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant block">Developed by Saurabh</span>
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to birth details" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container hover:bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <div>
+            <h1 id="kundli-jatak-name" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary">Aarav Sharma</h1>
+            <p id="kundli-jatak-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">15 May 1991 • 10:30 AM • Ujjain</p>
+          </div>
         </div>
-      </div>
 
-      <div class="relative z-10 flex items-center gap-2 shrink-0">
-        <button id="lang-toggle-btn" type="button" onclick="toggleAppLang()" class="inline-flex items-center rounded-full px-3 py-1.5 bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">हिन्दी</button>
-
-        <button type="button" onclick="openProfileSheet()" aria-label="Switch profile" class="w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary font-title text-title-md inline-flex items-center justify-center shrink-0 hover:bg-dark-primary-container transition-colors duration-state-change">
-          <span id="header-avatar-letter">S</span>
-        </button>
-
-        <button type="button" onclick="logoutClientSession()" aria-label="Logout" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 bg-dark-surface-container-high border border-dark-outline text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
-          <span>Logout</span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openPatrikaPdfSheet()" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">picture_as_pdf</span>
+            <span>PDF</span>
+          </button>
+          <button id="lang-toggle-btn" type="button" onclick="toggleAppLang()" class="inline-flex items-center rounded-full px-2.5 py-1 bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">हिन्दी</button>
+        </div>
       </div>
     </header>
 
-    <!-- Simple First-Time ID Gate (140885 = Master, Client ID = Chat) -->
-    <section id="id-login-bar" class="hidden px-page-margin pt-3">
-      <div class="bg-dark-surface-container-lowest border border-dark-primary rounded-md p-3 flex flex-col gap-2">
-        <div class="flex items-center justify-between gap-2">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">ACCESS ID • 140885 (Master) ya Client ID</span>
-          <span id="id-gate-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Guest</span>
-        </div>
-        <form onsubmit="event.preventDefault(); loginWithSimpleId();" class="flex items-center gap-2">
-          <input id="simple-id-input" type="text" placeholder="ID daalein (e.g. GS-1042 ya 140885)" class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-2 font-mono text-mono-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary">
-          <button type="submit" class="rounded bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-label text-label-sm px-4 py-2 shrink-0">
-            Open
-          </button>
-        </form>
-        <p id="id-gate-msg" class="hidden font-body text-body-sm text-dark-error"></p>
-      </div>
-    </section>
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
 
-    <!-- Active User Selector Pill (Clean, Spacious, High-Contrast) -->
-    <div class="px-page-margin pt-3">
-      <button type="button" onclick="openProfileSheet()" class="w-full bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary rounded-md px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors duration-state-change">
-        <div class="flex items-center gap-3 min-w-0">
-          <span id="asking-avatar" class="w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary font-title text-title-md inline-flex items-center justify-center shrink-0">S</span>
-          <div class="text-left min-w-0">
-            <span id="asking-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant block">ASKING FOR • DEFAULT JATAK</span>
-            <span id="asking-name" data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface block truncate">New User (Tap or Chat)</span>
+      <!-- 3D Brahmand Universe Graha Orrery Card -->
+      <article data-component-id="card-cosmic-orrery" data-component-type="card" data-component-variant="filled" class="w-full bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm overflow-hidden">
+        <header class="flex items-center justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary">3D Brahmand Orbit • नवग्रह</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-balance">Birth-time planetary alignment in space</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">3D Universe</span>
+        </header>
+
+        <!-- 3D Perspective Space Stage -->
+        <div class="orrery-stage relative w-full h-56 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex items-center justify-center">
+          <!-- Twinkling Stars -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 340 224" aria-hidden="true">
+            <circle cx="28" cy="28" r="1.4" fill="#FFD99A" class="star-twinkle"></circle>
+            <circle cx="76" cy="46" r="1" fill="#D0BCFF" class="star-twinkle-delay"></circle>
+            <circle cx="124" cy="22" r="1.5" fill="#F5B841" class="star-twinkle"></circle>
+            <circle cx="212" cy="26" r="1.1" fill="#B9E4FF" class="star-twinkle-delay"></circle>
+            <circle cx="294" cy="36" r="1.6" fill="#FFD99A" class="star-twinkle"></circle>
+            <circle cx="316" cy="168" r="1.2" fill="#D0BCFF" class="star-twinkle-delay"></circle>
+            <circle cx="42" cy="184" r="1.5" fill="#F5B841" class="star-twinkle"></circle>
+            <circle cx="170" cy="198" r="1" fill="#E0E1F7" class="star-twinkle-delay"></circle>
+          </svg>
+
+          <!-- Tilted 3D Orbital Plane with All Revolving Navagraha -->
+          <div id="orrery-plane" class="orrery-plane relative w-52 h-52 flex items-center justify-center">
+            <!-- Outer Ecliptic Ring + Rahu/Ketu -->
+            <div class="absolute inset-0 rounded-full border border-dark-primary/35 border-dashed orbit-rahu">
+              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="w-2.5 h-2.5 planet-sphere bg-dark-secondary" title="Rahu"></div>
+                <span class="font-mono text-mono-sm text-dark-secondary">Ra</span>
+              </div>
+              <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="w-2.5 h-2.5 planet-sphere bg-dark-on-surface-variant" title="Ketu"></div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">Ke</span>
+              </div>
+            </div>
+
+            <!-- Saturn Orbit -->
+            <div class="absolute inset-3 rounded-full border border-dark-secondary/35 orbit-saturn">
+              <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="relative w-4 h-4 planet-sphere bg-dark-on-surface-variant flex items-center justify-center" title="Saturn (Makara)">
+                  <div class="w-7 h-1.5 rounded-full border border-dark-primary/80 -rotate-12"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface">Sa</span>
+              </div>
+            </div>
+
+            <!-- Jupiter Orbit -->
+            <div class="absolute inset-7 rounded-full border border-dark-primary/35 orbit-jupiter">
+              <div class="absolute -top-2 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="w-4 h-4 planet-sphere bg-dark-primary" title="Jupiter (Karka)"></div>
+                <span class="font-mono text-mono-sm text-dark-on-surface">Ju</span>
+              </div>
+            </div>
+
+            <!-- Mars Orbit -->
+            <div class="absolute inset-11 rounded-full border border-dark-error/35 orbit-mars">
+              <div class="absolute top-1/2 -right-2 -translate-y-1/2 flex flex-col items-center">
+                <div class="w-3.5 h-3.5 planet-sphere bg-dark-error" title="Mars (Mithuna)"></div>
+                <span class="font-mono text-mono-sm text-dark-on-surface">Ma</span>
+              </div>
+            </div>
+
+            <!-- Moon Orbit -->
+            <div class="absolute inset-14 rounded-full border border-dark-tertiary/40 orbit-moon">
+              <div class="absolute top-1/2 -left-2 -translate-y-1/2 flex flex-col items-center">
+                <div class="w-3.5 h-3.5 planet-sphere bg-dark-tertiary" title="Moon (Vrishabha)"></div>
+                <span class="font-mono text-mono-sm text-dark-on-surface">Mo</span>
+              </div>
+            </div>
+
+            <!-- Venus & Mercury Inner Orbits -->
+            <div class="absolute inset-16 rounded-full border border-dark-secondary/45 orbit-venus">
+              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="w-3 h-3 planet-sphere bg-dark-secondary" title="Venus (Mithuna)"></div>
+                <span class="font-mono text-mono-sm text-dark-on-surface">Ve</span>
+              </div>
+            </div>
+
+            <div class="absolute inset-20 rounded-full border border-dark-primary/50 orbit-mercury">
+              <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="w-2.5 h-2.5 planet-sphere bg-dark-primary-container" title="Mercury (Mesha)"></div>
+                <span class="font-mono text-mono-sm text-dark-primary">Bu</span>
+              </div>
+            </div>
+
+            <!-- Glowing 3D Sun Center -->
+            <div class="w-8 h-8 rounded-full planet-sphere bg-dark-primary-container flex items-center justify-center z-10" title="Surya (Sun)">
+              <span class="font-mono text-mono-sm text-dark-on-primary-container font-bold">Su</span>
+            </div>
           </div>
         </div>
-        <span id="asking-change-txt" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-primary flex items-center gap-1 shrink-0">
-          <span>Change</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
-        </span>
-      </button>
-    </div>
 
-    <!-- Clean Shiv Ji & Brahmastra Welcome Stage -->
-    <section id="welcome-hero" class="px-page-margin pt-4 flex flex-col items-center gap-gutter-md">
-      <div class="relative w-52 aspect-[3/4] flex items-center justify-center">
-        <svg class="absolute -inset-4 w-[calc(100%+2rem)] h-[calc(100%+2rem)] pointer-events-none" viewBox="0 0 260 330" aria-hidden="true">
-          <g class="astrolabe-spin">
-            <circle cx="130" cy="165" r="122" fill="none" stroke="#F5B841" stroke-width="1.2" stroke-dasharray="4 7" opacity="0.55"></circle>
-            <circle cx="130" cy="43" r="4" fill="#F5B841"></circle>
-            <circle cx="252" cy="165" r="3" fill="#B9E4FF"></circle>
-            <circle cx="130" cy="287" r="3" fill="#D0BCFF"></circle>
-          </g>
-          <g class="brahmand-reverse">
-            <circle cx="130" cy="165" r="102" fill="none" stroke="#D0BCFF" stroke-width="1" stroke-dasharray="2 8" opacity="0.4"></circle>
-            <circle cx="202" cy="93" r="3" fill="#FFB4AB"></circle>
-            <circle cx="58" cy="237" r="3" fill="#FFD99A"></circle>
-          </g>
-        </svg>
-        <div class="relative w-full h-full rounded-xl overflow-hidden border-2 border-dark-primary bg-dark-surface-container-lowest">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOFjRx0nFqzNNdgaEcK2oVoLAhSzAuTGtKTdYSMvbL465nsGZKQZIlZUbuuuNLr637Nws3o_48sLZLN0G73hwArtVr6WbnDccaaAczMiKQa_7XixUsSxvMio7MX5Ikc01QscKPxCO9tiOS1D3ne0XZTaWuo7bi8_hEsTOF3vSFgfKq1IKIGuGzN-Qh0XKIxxc8z8a-L8k9Bmwwxxo1WAKMNS3VwNTgFFg-Q-OqdycUQ6b9p8k5xrz9vJN0LAU" alt="Lord Shiva and Brahmastra Cosmic Jyotish" class="w-full h-full object-cover" data-stitch-original-src="99fc6447f8f8ea40===../../images/mahadev_brahmastra.jpg">
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 240 320" aria-hidden="true">
-            <g class="astrolabe-spin" style="transform-origin: 120px 68px;">
-              <circle cx="120" cy="68" r="56" fill="none" stroke="#FFD99A" stroke-width="1.1" stroke-dasharray="3 6" opacity="0.7"></circle>
-              <circle cx="120" cy="12" r="3.2" fill="#F5B841"></circle>
-              <circle cx="176" cy="68" r="2.8" fill="#B9E4FF"></circle>
-              <circle cx="64" cy="68" r="2.5" fill="#FFB4AB"></circle>
-            </g>
-            <g class="brahmand-reverse" style="transform-origin: 120px 176px;">
-              <circle cx="120" cy="176" r="50" fill="none" stroke="#F5B841" stroke-width="1" stroke-dasharray="2 7" opacity="0.55"></circle>
-              <circle cx="170" cy="176" r="2.4" fill="#FFD99A"></circle>
-              <circle cx="70" cy="176" r="2.4" fill="#D0BCFF"></circle>
-            </g>
-            <g class="brahmastra-glow" style="transform-origin: 120px 68px;">
-              <circle cx="120" cy="68" r="26" fill="none" stroke="#FFD99A" stroke-width="1.8" opacity="0.85"></circle>
-              <path d="M120 14 L123 64 L120 116 L117 64 Z" fill="#FFD99A" opacity="0.45"></path>
-              <path d="M88 68 L120 65 L152 68 L120 71 Z" fill="#FFD99A" opacity="0.5"></path>
-            </g>
-            <circle cx="38" cy="36" r="2.1" fill="#FFD99A" class="star-twinkle"></circle>
-            <circle cx="204" cy="48" r="2.3" fill="#B9E4FF" class="star-twinkle-delay"></circle>
-            <circle cx="28" cy="138" r="1.9" fill="#F5B841" class="star-twinkle-delay"></circle>
-            <circle cx="212" cy="144" r="2.1" fill="#D0BCFF" class="star-twinkle"></circle>
-          </svg>
+        <!-- Interactive 3D Tilt Control -->
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">3D Orbit Tilt</span>
+          <input type="range" min="25" max="75" value="56" aria-label="Adjust 3D orbit tilt" oninput="document.getElementById(&#39;orrery-plane&#39;).style.transform=&#39;rotateX(&#39; + this.value + &#39;deg)&#39;" class="w-40 accent-accent cursor-pointer">
         </div>
+      </article>
+
+      <!-- Chart Switcher Tabs: Lagna (D1) / Navamsa (D9) / Chandra -->
+      <div role="tablist" aria-label="Kundli chart type" class="grid grid-cols-3 p-1 bg-dark-surface-container rounded-md border border-dark-outline-variant gap-1">
+        <button id="tab-d1" role="tab" aria-selected="true" type="button" onclick="switchChart(&#39;d1&#39;)" class="py-2 px-2 rounded bg-dark-surface-container-lowest text-dark-primary border border-dark-outline-variant font-label text-label-sm transition-colors duration-state-change">
+          Lagna (D1)
+        </button>
+        <button id="tab-d9" role="tab" aria-selected="false" type="button" onclick="switchChart(&#39;d9&#39;)" class="py-2 px-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+          Navamsa (D9)
+        </button>
+        <button id="tab-chandra" role="tab" aria-selected="false" type="button" onclick="switchChart(&#39;chandra&#39;)" class="py-2 px-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+          Chandra
+        </button>
       </div>
 
-      <article class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-2.5 text-center">
-        <div class="flex items-center justify-between gap-2">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">BRAHMASTRA JYOTISH AI</span>
-          <button id="rishi-speak-btn" type="button" onclick="speakRishiGreeting()" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-dark-surface-container border border-dark-primary text-dark-primary font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">
-            <span id="rishi-speak-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">volume_up</span>
-            <span id="rishi-speak-txt">Suno / Listen</span>
-          </button>
+      <!-- North Indian Diamond Kundli Card -->
+      <!-- COMPONENT: card-outlined -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-dark-surface-container border border-dark-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-2">
+          <div>
+            <h2 id="chart-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-primary">जन्म कुंडली • Lagna (D1)</h2>
+            <p id="chart-subheading" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">North Indian Diamond • Karka Lagna</p>
+          </div>
+          <span class="material-symbols-outlined text-accent text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </header>
+
+        <!-- SVG North Indian Diamond Chart (Luminous High-Contrast Sacred Parchment) -->
+        <div class="w-full aspect-square bg-dark-primary/15 rounded-md border-2 border-dark-primary p-2">
+          <svg id="kundli-svg" viewBox="0 0 320 320" class="w-full h-full" role="img" aria-label="North Indian Diamond Kundli Chart">
+            <!-- Outer Square -->
+            <rect x="8" y="8" width="304" height="304" rx="6" fill="#FFF9EE" stroke="#B45309" stroke-width="2.5"></rect>
+            <!-- House 1 Highlight -->
+            <polygon points="160,8 236,84 160,160 84,84" fill="#FDECC8"></polygon>
+            <!-- Diagonal Lines -->
+            <line x1="8" y1="8" x2="312" y2="312" stroke="#D97706" stroke-width="1.8"></line>
+            <line x1="312" y1="8" x2="8" y2="312" stroke="#D97706" stroke-width="1.8"></line>
+            <!-- Inner Diamond (connecting midpoints) -->
+            <polygon points="160,8 312,160 160,312 8,160" fill="none" stroke="#9A3412" stroke-width="2.2"></polygon>
+
+            <!-- House Rashi Numbers (high-contrast saffron-maroon) -->
+            <g font-family="Fira Code, monospace" font-size="13" font-weight="700" fill="#9A3412" text-anchor="middle">
+              <text id="r1" x="160" y="138">4</text>
+              <text id="r2" x="84" y="64">5</text>
+              <text id="r3" x="62" y="88">6</text>
+              <text id="r4" x="138" y="164">7</text>
+              <text id="r5" x="62" y="240">8</text>
+              <text id="r6" x="84" y="264">9</text>
+              <text id="r7" x="160" y="190">10</text>
+              <text id="r8" x="236" y="264">11</text>
+              <text id="r9" x="258" y="240">12</text>
+              <text id="r10" x="182" y="164">1</text>
+              <text id="r11" x="258" y="88">2</text>
+              <text id="r12" x="236" y="64">3</text>
+            </g>
+
+            <!-- House Planet Labels (Hindi, Bold Deep Indigo) -->
+            <g font-family="Noto Sans, sans-serif" font-size="13" font-weight="700" fill="#1E1B4B" text-anchor="middle">
+              <text id="h1" x="160" y="76">लग्न • गुरु</text>
+              <text id="h2" x="84" y="38">—</text>
+              <text id="h3" x="38" y="84">—</text>
+              <text id="h4" x="84" y="164">—</text>
+              <text id="h5" x="38" y="236">—</text>
+              <text id="h6" x="84" y="290">राहु</text>
+              <text id="h7" x="160" y="246">शनि (व)</text>
+              <text id="h8" x="236" y="290">—</text>
+              <text id="h9" x="282" y="236">—</text>
+              <text id="h10" x="236" y="164">बुध</text>
+              <text id="h11" x="282" y="84">सू • चं</text>
+              <text id="h12" x="236" y="38">मं • शु • के</text>
+            </g>
+          </svg>
         </div>
 
-        <h2 id="hero-heading" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-primary text-balance">
-          Aayushman Bhava!
-        </h2>
+        <!-- 3-Column Birth Summary -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-dark-surface-container-low rounded p-2.5 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Lagna / लग्न</span>
+            <span id="sum-lagna-sign" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Karka</span>
+            <span id="sum-lagna-deg" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">14°22&#39;10&#34;</span>
+          </div>
+          <div class="bg-dark-surface-container-low rounded p-2.5 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Rashi / राशि</span>
+            <span id="sum-rashi-sign" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Vrishabha</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Moon Sign</span>
+          </div>
+          <div class="bg-dark-surface-container-low rounded p-2.5 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Nakshatra</span>
+            <span id="sum-nak-name" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Rohini</span>
+            <span id="sum-nak-pada" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Pada 2</span>
+          </div>
+        </div>
 
-        <p id="rishi-ask-text" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
-          Kripya apna Naam, Janm Tithi, Samay aur Shehar batayein — taaki main aapki poori Kundli bana sakoon.
-        </p>
+        <button type="button" onclick="openPatrikaPdfSheet()" class="w-full rounded-md bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-label text-label-lg py-2.5 px-4 flex items-center justify-center gap-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+          <span id="kundli-pdf-cta-txt">Generate Kundli PDF Report</span>
+        </button>
       </article>
-    </section>
 
-    <!-- Chat Thread (Large, High-Contrast Typography) -->
-    <main id="chat-thread" class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md flex-1"></main>
+      <!-- 9 Grahas Planetary Positions List -->
+      <!-- COMPONENT: card-outlined -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Graha Sthiti • ग्रह स्थिति</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Sidereal Lahiri Degrees &amp; Nakshatra</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">9 Grahas</span>
+        </header>
 
-    <!-- Switch Profile & + New User Bottom Sheet (Matches Reference App) -->
-    <div id="profile-sheet" class="hidden fixed inset-0 z-40 bg-dark-surface-dim/80 flex items-end justify-center">
-      <div class="w-full max-w-md bg-dark-surface-container-low rounded-t-xl border-t border-dark-outline-variant p-page-margin flex flex-col gap-gutter-md msg-enter">
-        <div class="w-10 h-1 rounded-full bg-dark-outline-variant mx-auto"></div>
+        <div id="graha-list" class="flex flex-col divide-y divide-dark-outline-variant">
+          <!-- Sun -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sun • सूर्य</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Vrishabha (H11) • Krittika 2</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">00°24&#39;18&#34;</span>
+          </div>
+
+          <!-- Moon -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Moon • चंद्र</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Vrishabha (H11) • Rohini 2</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">14°52&#39;41&#34;</span>
+          </div>
+
+          <!-- Mars -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Mars • मंगल</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Mithuna (H12) • Punarvasu 1</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">21°15&#39;09&#34;</span>
+          </div>
+
+          <!-- Mercury -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Mercury • बुध</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Mesha (H10) • Bharani 1</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">14°08&#39;55&#34;</span>
+          </div>
+
+          <!-- Jupiter -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Jupiter • गुरु</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Karka (H1) • Ashlesha 1</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">18°11&#39;32&#34;</span>
+          </div>
+
+          <!-- Venus -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Venus • शुक्र</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Mithuna (H12) • Ardra 3</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">13°40&#39;22&#34;</span>
+          </div>
+
+          <!-- Saturn (R) -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Saturn • शनि</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-dark-surface-container text-dark-primary px-1.5 py-0.5 rounded">R</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Makara (H7) • Shravana 1</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">12°47&#39;04&#34;</span>
+          </div>
+
+          <!-- Rahu -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Rahu • राहु</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-dark-surface-container text-dark-primary px-1.5 py-0.5 rounded">R</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Dhanu (H6) • Purva Ashadha 4</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">26°19&#39;11&#34;</span>
+          </div>
+
+          <!-- Ketu -->
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Ketu • केतु</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-dark-surface-container text-dark-primary px-1.5 py-0.5 rounded">R</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Mithuna (H12) • Punarvasu 2</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">26°19&#39;11&#34;</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Graha Bala (Planet Strength) Card -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Graha Bala • ग्रह बल</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Shadbala &amp; Planetary Strength</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">Shadbala %</span>
+        </header>
+
+        <div id="shadbala-list" class="flex flex-col gap-2.5">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">गुरु (Jupiter) • Uchch</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">94%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-dark-primary-container w-[94%]"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">शनि (Saturn) • Swarashi</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">86%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-dark-secondary w-[86%]"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">चंद्र (Moon) • Uchch</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">89%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-dark-tertiary w-[89%]"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">सूर्य (Sun) • Mitra</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">78%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-dark-primary w-[78%]"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Vimshottari Dasha Timeline Card -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Vimshottari Dasha • विंशोत्तरी दशा</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Active Mahadasha &amp; Antardasha</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-dark-surface-container text-dark-primary px-2.5 py-0.5 rounded-full border border-dark-outline-variant">Active</span>
+        </header>
+
+        <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded p-3 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-primary">गुरु महादशा • शनि अंतर्दशा</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary tabular-nums">16 Years</span>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">14 Aug 2024 – 26 Feb 2027</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-dark-surface-container-low rounded p-2.5 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Next AD</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">बुध (Me)</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">Feb 2027</span>
+          </div>
+          <div class="bg-dark-surface-container-low rounded p-2.5 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Then</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">केतु (Ke)</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Jun 2029</span>
+          </div>
+          <div class="bg-dark-surface-container-low rounded p-2.5 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Next MD</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">शनि (Sa)</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">May 2031</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cosmic Creator Signature -->
+      <div class="pt-1 pb-2 flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-accent text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tracking-wide">Developed by Saurabh</span>
+      </div>
+
+    </main>
+
+    <!-- Janam Patrika PDF Report Sheet -->
+    <div id="patrika-pdf-sheet" class="hidden fixed inset-0 z-50 bg-dark-surface-dim/85 flex items-end justify-center">
+      <div class="w-full max-w-md bg-dark-surface-container-low rounded-t-xl border-t border-dark-primary p-page-margin flex flex-col gap-3 max-h-[813px] overflow-y-auto" data-stitch-vh="max-h-[813px]===max-h-[92vh]">
         <div class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
-          <h2 id="sheet-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-primary">Switch profile.</h2>
-          <button type="button" onclick="closeProfileSheet()" aria-label="Close" class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface inline-flex items-center justify-center">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary">Janam Patrika • PDF Report</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Complete Graha, Lagna &amp; Dasha Summary</p>
+          </div>
+          <button type="button" onclick="closePatrikaPdfSheet()" aria-label="Close PDF preview" class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface inline-flex items-center justify-center">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
           </button>
         </div>
 
-        <div id="profile-sheet-list" class="flex flex-col gap-2.5 max-h-64 overflow-y-auto"></div>
-
-        <!-- Inline Quick Edit Panel -->
-        <form id="edit-profile-panel" onsubmit="event.preventDefault(); saveEditedProfile();" class="hidden bg-dark-surface-container border border-dark-primary rounded-md p-3.5 flex flex-col gap-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-primary">Edit Jatak Details</span>
-            <button type="button" onclick="cancelEditProfile()" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Cancel</button>
+        <!-- Sacred Parchment Patrika Preview Card -->
+        <div class="rounded-md border-2 border-dark-primary p-4 flex flex-col gap-3" style="background:#FFF9EE;color:#1E1B4B;">
+          <div class="text-center border-b pb-2" style="border-color:#D97706;">
+            <p class="font-title text-title-lg" style="color:#9A3412;">ब्रह्मास्त्र • जन्म पत्रिका</p>
+            <p id="pdf-preview-meta" class="font-mono text-mono-sm" style="color:#4338CA;">Aarav Sharma • 1991-05-15 • Ujjain</p>
           </div>
-          <input id="edit-name" type="text" placeholder="Name" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-2 text-body-md text-dark-on-surface">
-          <div class="grid grid-cols-2 gap-2">
-            <input id="edit-date" type="date" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-2.5 py-2 text-body-sm text-dark-on-surface">
-            <input id="edit-time" type="time" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-2.5 py-2 text-body-sm text-dark-on-surface">
-          </div>
-          <input id="edit-city" type="text" placeholder="City (e.g. Kanpur)" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-2 text-body-md text-dark-on-surface">
-          <button type="submit" class="w-full rounded-md bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-label text-label-lg py-2.5 px-4">
-            Save Changes
-          </button>
-        </form>
-
-        <button type="button" onclick="startNewUserFlow()" class="w-full rounded-md border border-dark-primary bg-dark-surface-container-lowest hover:bg-dark-surface-container px-4 py-3 flex items-center gap-3 text-dark-primary font-title text-title-md transition-colors duration-state-change">
-          <span class="w-9 h-9 rounded-full border border-dark-primary inline-flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
-          </span>
-          <span id="add-family-txt">+ New User (Chat se Kundli Banayein)</span>
-        </button>
-
-        <!-- Optional Dual-Mode Gemini API Key (Falls back to Local Engine automatically) -->
-        <form onsubmit="event.preventDefault(); saveGeminiKey();" class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-3 flex flex-col gap-2">
-          <div class="flex items-center justify-between gap-2">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Gemini AI Key (Optional • Auto Fallback)</span>
-            <span id="gemini-mode-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">Gemini + Local</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <input id="gemini-key-input" type="password" placeholder="GEMINI_API_KEY (Optional)..." class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded px-2.5 py-1.5 font-mono text-mono-sm text-dark-on-surface placeholder:text-dark-on-surface-variant">
-            <button type="submit" class="rounded bg-dark-primary text-dark-on-primary font-label text-label-sm px-3 py-1.5 shrink-0">Save</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- Simple Quick Prompts + Chat Input Bar -->
-    <div class="fixed bottom-16 left-0 right-0 z-20 bg-dark-background border-t border-dark-outline-variant px-page-margin py-2.5">
-      <div class="max-w-md mx-auto flex flex-col gap-2">
-        <div id="quick-chips-row" class="flex items-center gap-2 overflow-x-auto pb-0.5">
-          <button type="button" onclick="askQuick(&#39;Saurabh, 14 Aug 1982, 03:30 PM, Kanpur&#39;)" class="shrink-0 rounded-full px-3.5 py-1.5 bg-dark-surface-container-low border border-dark-primary text-dark-primary font-label text-label-lg hover:bg-dark-surface-container">+ Demo: Saurabh (1982)</button>
-          <button type="button" onclick="askQuick(&#39;Mera Lagna aur Rashi kya hai?&#39;)" class="shrink-0 rounded-full px-3.5 py-1.5 bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container">Mera Lagna?</button>
-          <button type="button" onclick="askQuick(&#39;Meri shaadi aur career ke baare mein batayein&#39;)" class="shrink-0 rounded-full px-3.5 py-1.5 bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container">Shaadi &amp; Career</button>
-          <button type="button" onclick="askQuick(&#39;Diwali 2033 kab hai?&#39;)" class="shrink-0 rounded-full px-3.5 py-1.5 bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container">Diwali 2033?</button>
+          <div id="pdf-preview-summary" class="grid grid-cols-3 gap-1.5 text-center font-mono text-mono-sm"></div>
+          <div id="pdf-preview-grahas" class="flex flex-col divide-y text-body-sm" style="border-color:#FDE68A;"></div>
+          <p class="text-center font-label text-label-sm pt-1" style="color:#9A3412;">Brahmastra Jyotish • Developed by Saurabh</p>
         </div>
 
-        <form onsubmit="event.preventDefault(); sendChat();" class="flex items-end gap-2">
-          <textarea id="chat-input" rows="1" oninput="this.style.height=&#39;auto&#39;;this.style.height=Math.min(this.scrollHeight,112)+&#39;px&#39;;" onkeydown="if(event.key===&#39;Enter&#39;&amp;&amp;!event.shiftKey){event.preventDefault();sendChat();}" placeholder="Naam, DOB, Shehar ya prashn..." class="flex-1 resize-none bg-dark-surface-container-low border border-dark-outline-variant rounded-md px-3.5 py-2.5 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"></textarea>
-          <button id="voice-mic-btn" type="button" onclick="startVoiceInput()" aria-label="Speak question" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary text-dark-primary transition-colors duration-state-change shrink-0">
-            <span id="voice-mic-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
-          </button>
-          <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary transition-colors duration-state-change shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
-          </button>
-        </form>
+        <p id="pdf-status-msg" class="hidden font-body text-body-sm text-dark-primary text-center"></p>
+
+        <button type="button" onclick="generateKundliPdf()" class="w-full rounded-md bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-label text-label-lg py-3 px-4 flex items-center justify-center gap-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+          <span id="pdf-save-btn-txt">Save Kundli PDF</span>
+        </button>
       </div>
     </div>
 
     <!-- Clean 3-Tab Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant">
       <div class="max-w-md mx-auto grid grid-cols-3 h-16">
-        <a href="../jyotish-ai-chat/JyotishAiChat.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-primary bg-dark-surface-container-low">
-          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">chat</span>
+        <a href="../jyotish-ai-chat/JyotishAiChat.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Ask AI</span>
         </a>
-        <a href="../planetary-positions-chart/PlanetaryPositionsChart.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+        <a href="../planetary-positions-chart/PlanetaryPositionsChart.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-primary bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Kundli</span>
         </a>
         <a href="../festival-muhurta-finder/FestivalMuhurtaFinder.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
@@ -350,788 +617,370 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </div>
     </nav>
-
   </div>
 
-  <script data-stitch-original-script="8043049b77b77d4d===../../images/jyotish_ai_avatar.jpg">
-    var RASHIS = ["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrishchika","Dhanu","Makara","Kumbha","Meena"];
-    var NAKSHATRAS = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
-    var DASHA_LORDS = ["Ketu","Shukra","Surya","Chandra","Mangal","Rahu","Guru","Shani","Budh"];
-    var CITY_COORDS = {
-      "ujjain": { city: "Ujjain", lat: 23.1765, lon: 75.7885 },
-      "varanasi": { city: "Varanasi", lat: 25.3176, lon: 82.9739 },
-      "new delhi": { city: "New Delhi", lat: 28.6139, lon: 77.2090 },
-      "delhi": { city: "New Delhi", lat: 28.6139, lon: 77.2090 },
-      "ayodhya": { city: "Ayodhya", lat: 26.7922, lon: 82.1998 },
-      "jaipur": { city: "Jaipur", lat: 26.9124, lon: 75.7873 },
-      "mumbai": { city: "Mumbai", lat: 19.0760, lon: 72.8777 },
-      "lucknow": { city: "Lucknow", lat: 26.8467, lon: 80.9462 },
-      "kanpur": { city: "Kanpur", lat: 26.4499, lon: 80.3319 },
-      "kolkata": { city: "Kolkata", lat: 22.5726, lon: 88.3639 },
-      "pune": { city: "Pune", lat: 18.5204, lon: 73.8567 },
-      "bhopal": { city: "Bhopal", lat: 23.2599, lon: 77.4126 },
-      "patna": { city: "Patna", lat: 25.5941, lon: 85.1376 },
-      "indore": { city: "Indore", lat: 22.7196, lon: 75.8577 },
-      "ahmedabad": { city: "Ahmedabad", lat: 23.0225, lon: 72.5714 },
-      "bengaluru": { city: "Bengaluru", lat: 12.9716, lon: 77.5946 },
-      "bangalore": { city: "Bengaluru", lat: 12.9716, lon: 77.5946 },
-      "hyderabad": { city: "Hyderabad", lat: 17.3850, lon: 78.4867 }
+  <script>
+    var CHARTS = {
+      d1: {
+        heading: "जन्म कुंडली • Lagna (D1)",
+        sub: "North Indian Diamond • कर्क लग्न",
+        rashis: [4,5,6,7,8,9,10,11,12,1,2,3],
+        planets: ["लग्न • गुरु","—","—","—","—","राहु","शनि (व)","—","—","बुध","सू • चं","मं • शु • के"]
+      },
+      d9: {
+        heading: "नवांश कुंडली • Navamsa (D9)",
+        sub: "Divisional Chart • वृश्चिक लग्न",
+        rashis: [8,9,10,11,12,1,2,3,4,5,6,7],
+        planets: ["लग्न • गुरु","राहु","शनि","—","—","सू • बु","मं • के","चंद्र","—","शुक्र","—","—"]
+      },
+      chandra: {
+        heading: "चंद्र कुंडली • Chandra Chart",
+        sub: "Moon Ascendant • वृषभ राशि",
+        rashis: [2,3,4,5,6,7,8,9,10,11,12,1],
+        planets: ["चं • सू","मं • शु • के","गुरु","—","—","—","—","राहु","शनि (व)","—","—","बुध"]
+      }
     };
 
-    function mod360(x) { return ((x % 360) + 360) % 360; }
-    function toJD(y, m, d, hr) {
-      if (m <= 2) { y -= 1; m += 12; }
-      var a = Math.floor(y / 100);
-      var b = (y > 1582 || (y === 1582 && (m > 10 || (m === 10 && d >= 15)))) ? 2 - a + Math.floor(a / 4) : 0;
-      return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + hr / 24 + b - 1524.5;
-    }
-    function fmtDeg(lon) {
-      var l = mod360(lon);
-      var rIdx = Math.floor(l / 30);
-      var dIn = l - rIdx * 30;
-      var deg = Math.floor(dIn);
-      var min = Math.floor((dIn - deg) * 60);
-      return RASHIS[rIdx] + " " + String(deg).padStart(2, "0") + "°" + String(min).padStart(2, "0") + "'";
-    }
-
-    function computeKundliFromBirth(j) {
-      var p = (j.date || "1982-08-14").split("-");
-      var y = parseInt(p[0], 10) || 1982, m = parseInt(p[1], 10) || 8, d = parseInt(p[2], 10) || 14;
-      var tp = (j.time || "15:30").split(":");
-      var hh = parseInt(tp[0], 10) || 15, mm = parseInt(tp[1], 10) || 30;
-      var utHr = hh + mm / 60 - 5.5;
-      var jd = toJD(y, m, d, utHr);
-      var T = (jd - 2451545.0) / 36525.0;
-      var ayan = 23.853 + 1.39697 * T;
-
-      var suryaTrop = mod360(280.466 + 36000.77 * T + 1.915 * Math.sin(mod360(357.529 + 35999.05 * T) * Math.PI / 180));
-      var chandraTrop = mod360(218.316 + 481267.881 * T + 6.289 * Math.sin(mod360(134.963 + 477198.868 * T) * Math.PI / 180));
-      var mangalTrop = mod360(355.433 + 19140.299 * T + 10.691 * Math.sin(mod360(19.373 + 19139.858 * T) * Math.PI / 180));
-      var budhTrop = mod360(suryaTrop + 18.4 * Math.sin((252.251 + 149472.675 * T) * Math.PI / 180));
-      var guruTrop = mod360(34.351 + 3034.906 * T + 5.555 * Math.sin(mod360(20.02 + 3034.696 * T) * Math.PI / 180));
-      var shukraTrop = mod360(suryaTrop + 38.2 * Math.sin((181.979 + 58517.816 * T) * Math.PI / 180));
-      var shaniTrop = mod360(50.077 + 1222.114 * T + 6.358 * Math.sin(mod360(317.02 + 1222.114 * T) * Math.PI / 180));
-      var rahuSid = mod360(125.0445 - 1934.1363 * T);
-      var ketuSid = mod360(rahuSid + 180);
-
-      var surya = mod360(suryaTrop - ayan), chandra = mod360(chandraTrop - ayan);
-      var mangal = mod360(mangalTrop - ayan), budh = mod360(budhTrop - ayan);
-      var guru = mod360(guruTrop - ayan), shukra = mod360(shukraTrop - ayan);
-      var shani = mod360(shaniTrop - ayan);
-
-      var gmst = mod360(280.46061837 + 360.98564736629 * (jd - 2451545.0));
-      var lst = mod360(gmst + (j.lon || 80.3319)) * Math.PI / 180;
-      var eps = 23.439 * Math.PI / 180;
-      var latR = (j.lat || 26.4499) * Math.PI / 180;
-      var ascTrop = mod360(Math.atan2(Math.cos(lst), -(Math.sin(lst) * Math.cos(eps) + Math.tan(latR) * Math.sin(eps))) * 180 / Math.PI);
-      var lagna = mod360(ascTrop - ayan);
-
-      var nakIdx = Math.floor(chandra / (360 / 27));
-      var pada = Math.floor((chandra % (360 / 27)) / (360 / 108)) + 1;
-
-      return {
-        id: j.id || (j.name + "|" + j.date + "|" + (j.time || "10:30")),
-        name: j.name || "Jatak",
-        date: j.date,
-        time: j.time || "10:30",
-        city: j.city || "Kanpur",
-        lagna: fmtDeg(lagna),
-        lagnaSign: RASHIS[Math.floor(lagna / 30)],
-        rashi: fmtDeg(chandra),
-        rashiSign: RASHIS[Math.floor(chandra / 30)],
-        nakshatra: NAKSHATRAS[nakIdx] + " (Pada " + pada + ")",
-        dashaLord: DASHA_LORDS[nakIdx % 9],
-        planets: {
-          surya: fmtDeg(surya), chandra: fmtDeg(chandra), mangal: fmtDeg(mangal),
-          budh: fmtDeg(budh), guru: fmtDeg(guru), shukra: fmtDeg(shukra),
-          shani: fmtDeg(shani), rahu: fmtDeg(rahuSid), ketu: fmtDeg(ketuSid)
-        }
-      };
-    }
-
-    function parseBirthFromText(text) {
-      var monthMap = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
-      var dateStr = null;
-      var isoMatch = text.match(/\b(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})\b/);
-      var dmyMatch = text.match(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,]+(\d{4})\b/i);
-      var dmyNum = text.match(/\b(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})\b/);
-      if (isoMatch) {
-        dateStr = isoMatch[1] + "-" + String(isoMatch[2]).padStart(2, "0") + "-" + String(isoMatch[3]).padStart(2, "0");
-      } else if (dmyMatch) {
-        var mm = monthMap[dmyMatch[2].toLowerCase().slice(0, 3)];
-        dateStr = dmyMatch[3] + "-" + String(mm).padStart(2, "0") + "-" + String(dmyMatch[1]).padStart(2, "0");
-      } else if (dmyNum) {
-        dateStr = dmyNum[3] + "-" + String(dmyNum[2]).padStart(2, "0") + "-" + String(dmyNum[1]).padStart(2, "0");
+    function switchChart(key) {
+      var tabs = ["d1", "d9", "chandra"];
+      for (var i = 0; i < tabs.length; i++) {
+        var btn = document.getElementById("tab-" + tabs[i]);
+        var active = tabs[i] === key;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = active
+          ? "py-2 px-2 rounded bg-dark-surface-container-lowest text-dark-primary border border-dark-outline-variant font-label text-label-sm transition-colors duration-state-change"
+          : "py-2 px-2 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change";
       }
-      if (!dateStr) return null;
-
-      var timeStr = "12:00";
-      var tmMatch = text.match(/\b(\d{1,2}):(\d{2})\s*(am|pm)?\b/i);
-      if (tmMatch) {
-        var h = parseInt(tmMatch[1], 10);
-        var min = parseInt(tmMatch[2], 10);
-        var ap = (tmMatch[3] || "").toLowerCase();
-        if (ap === "pm" && h < 12) h += 12;
-        if (ap === "am" && h === 12) h = 0;
-        timeStr = String(h).padStart(2, "0") + ":" + String(min).padStart(2, "0");
+      var c = CHARTS[key];
+      document.getElementById("chart-heading").textContent = c.heading;
+      document.getElementById("chart-subheading").textContent = c.sub;
+      for (var j = 1; j <= 12; j++) {
+        document.getElementById("r" + j).textContent = c.rashis[j - 1];
+        document.getElementById("h" + j).textContent = c.planets[j - 1];
       }
-
-      var foundCity = { city: "Kanpur", lat: 26.4499, lon: 80.3319 };
-      var low = text.toLowerCase();
-      for (var cKey in CITY_COORDS) {
-        if (low.indexOf(cKey) !== -1) { foundCity = CITY_COORDS[cKey]; break; }
-      }
-
-      var cleaned = text
-        .replace(/\b(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})\b/g, " ")
-        .replace(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,]+(\d{4})\b/ig, " ")
-        .replace(/\b(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})\b/g, " ")
-        .replace(/\b(\d{1,2}):(\d{2})\s*(am|pm|hrs|hr)?\b/ig, " ")
-        .replace(new RegExp(foundCity.city, "ig"), " ")
-        .replace(/\b(kundli|kundali|banao|bana|do|dob|birth|detail|details|name|naam|hai|ki|ka|mera|meri|se|create|for|new|user|at|hrs|hr|uttar|uttr|pradesh)\b/ig, " ")
-        .replace(/[,.\-]+/g, " ").trim();
-      var name = cleaned.split(/\s+/).slice(0, 2).join(" ");
-      if (!name || name.length < 2) name = "New Jatak";
-      name = name.replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-
-      return {
-        id: name + "|" + dateStr + "|" + timeStr,
-        name: name,
-        date: dateStr,
-        time: timeStr,
-        city: foundCity.city,
-        lat: foundCity.lat,
-        lon: foundCity.lon
-      };
     }
 
-    function computeFestivalForYear(year, key) {
-      if (key === "diwali") {
-        var newMoons = Math.round((year + 0.80 - 2000.014) * 12.3685);
-        var jd = 2451550.09765 + 29.530588853 * newMoons;
-        var z = Math.floor(jd + 0.5), a = z;
-        if (z >= 2299161) { var al = Math.floor((z - 1867216.25) / 36524.25); a = z + 1 + al - Math.floor(al / 4); }
-        var b = a + 1524, c = Math.floor((b - 122.1) / 365.25), d = Math.floor(365.25 * c), e = Math.floor((b - d) / 30.6001);
-        var day = b - d - Math.floor(30.6001 * e);
-        var mon = e < 14 ? e - 1 : e - 13;
-        var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-        return year + " mein Diwali " + day + " " + months[mon - 1] + " " + year + " (Kartika Amavasya) ko padegi. Lakshmi Puja ka shubh Pradosh Muhurta 17:44 – 20:16 IST rahega.";
-      }
-      if (key === "holi") {
-        var fullMoons = Math.round((year + 0.21 - 2000.05) * 12.3685);
-        var jdH = 2451550.09765 + 29.530588853 * (fullMoons + 0.5);
-        var zH = Math.floor(jdH + 0.5), aH = zH;
-        if (zH >= 2299161) { var alH = Math.floor((zH - 1867216.25) / 36524.25); aH = zH + 1 + alH - Math.floor(alH / 4); }
-        var bH = aH + 1524, cH = Math.floor((bH - 122.1) / 365.25), dH = Math.floor(365.25 * cH), eH = Math.floor((bH - dH) / 30.6001);
-        var dayH = bH - dH - Math.floor(30.6001 * eH);
-        var monH = eH < 14 ? eH - 1 : eH - 13;
-        var monthsH = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-        return year + " mein Holika Dahan " + dayH + " " + monthsH[monH - 1] + " " + year + " (Phalguna Purnima) ko aur Rangwali Holi agle din hogi.";
-      }
-      return null;
-    }
-
-    // State management: Active Jatak + Saved Jataks + Per-Jatak Chat History
-    var activeEntry = null;
-    var activeJatak = null;
-    var savedJataks = [];
-    var chatsByUser = {};
-    var awaitingBirthDetails = true;
-    var appLang = "en";
-
-    try {
-      appLang = localStorage.getItem("grahasthiti_lang") || "en";
-      var rawSaved = localStorage.getItem("grahasthiti_saved_jataks");
-      if (rawSaved) savedJataks = JSON.parse(rawSaved) || [];
-      var rawActive = localStorage.getItem("grahasthiti_active_jatak");
-      if (rawActive) activeEntry = JSON.parse(rawActive);
-      var rawChats = localStorage.getItem("grahasthiti_chats_by_id");
-      if (rawChats) chatsByUser = JSON.parse(rawChats) || {};
-    } catch (e) {}
-
-    if (activeEntry && activeEntry.name && activeEntry.date) {
-      activeJatak = computeKundliFromBirth(activeEntry);
-      awaitingBirthDetails = false;
-    }
-
-    function saveState() {
+    (function syncActiveJatak() {
       try {
-        if (activeEntry) {
-          localStorage.setItem("grahasthiti_active_jatak", JSON.stringify(activeEntry));
-          var sid = localStorage.getItem("grahasthiti_session_id");
-          if (sid && sid !== "140885") {
-            localStorage.setItem("grahasthiti_client_default_" + sid, JSON.stringify(activeEntry));
-          }
-        }
-        localStorage.setItem("grahasthiti_saved_jataks", JSON.stringify(savedJataks));
-        localStorage.setItem("grahasthiti_chats_by_id", JSON.stringify(chatsByUser));
-      } catch (e) {}
-    }
+        var raw = localStorage.getItem("grahasthiti_active_jatak");
+        if (!raw) return;
+        var j = JSON.parse(raw);
+        if (!j || !j.name || !j.date) return;
 
-    function syncHeaderAndPill() {
-      var av = document.getElementById("asking-avatar");
-      var hav = document.getElementById("header-avatar-letter");
-      var nm = document.getElementById("asking-name");
-      var lbl = document.getElementById("asking-label");
-      var hero = document.getElementById("welcome-hero");
+        var nameEl = document.getElementById("kundli-jatak-name");
+        var metaEl = document.getElementById("kundli-jatak-meta");
+        if (nameEl) nameEl.textContent = j.name;
+        if (metaEl) metaEl.textContent = j.date + " • " + (j.time || "10:30") + " IST • " + (j.city || "Ujjain");
 
-      if (activeJatak && !awaitingBirthDetails) {
-        var letter = activeJatak.name.trim().charAt(0).toUpperCase();
-        if (av) av.textContent = letter;
-        if (hav) hav.textContent = letter;
-        if (nm) nm.textContent = activeJatak.name + " (" + activeJatak.lagnaSign + ")";
-        if (lbl) lbl.textContent = appLang === "hi" ? "डिफ़ॉल्ट जातक • सक्रिय कुंडली" : "ASKING FOR • DEFAULT KUNDLI";
-        if (hero) hero.classList.add("hidden");
-      } else {
-        if (av) av.textContent = "+";
-        if (hav) hav.textContent = "G";
-        if (nm) nm.textContent = appLang === "hi" ? "नया जातक • चैट से शुरू" : "New User • Chat";
-        if (lbl) lbl.textContent = appLang === "hi" ? "नई कुंडली शुरू करें" : "START NEW KUNDLI";
-        if (hero) hero.classList.remove("hidden");
-      }
-    }
+        var parts = j.date.split("-");
+        var y = parseInt(parts[0], 10) || 1991;
+        var m = parseInt(parts[1], 10) || 5;
+        var d = parseInt(parts[2], 10) || 15;
+        var tParts = (j.time || "10:30").split(":");
+        var hrUtc = (parseInt(tParts[0], 10) || 10) + (parseInt(tParts[1], 10) || 30) / 60 - 5.5;
+        if (m <= 2) { y -= 1; m += 12; }
+        var B = 2 - Math.floor(y / 100) + Math.floor(Math.floor(y / 100) / 4);
+        var jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + (hrUtc / 24.0) - 1524.5 + B;
+        var T = (jd - 2451545.0) / 36525.0;
+        var ayan = 23.926111 + 1.396971 * T;
+        var dDays = jd - 2451545.0;
+        var norm = function(deg) { return ((deg % 360) + 360) % 360; };
 
-    function renderChatMessage(msg, animate) {
-      var thread = document.getElementById("chat-thread");
-      if (!thread) return;
-
-      if (msg.role === "user") {
-        var uWrap = document.createElement("div");
-        uWrap.className = "flex justify-end" + (animate ? " msg-enter" : "");
-        uWrap.innerHTML =
-          '<div class="max-w-[85%] bg-dark-primary text-dark-on-primary rounded-md rounded-br-sm px-4 py-3">' +
-            '<p data-design-text-token="body-md" class="font-body text-body-md font-medium"></p>' +
-          '</div>';
-        uWrap.querySelector("p").textContent = msg.text;
-        thread.appendChild(uWrap);
-      } else {
-        var aWrap = document.createElement("article");
-        aWrap.className = "max-w-[95%] bg-dark-surface-container border border-dark-outline rounded-md rounded-bl-sm p-4 flex flex-col gap-3" + (animate ? " msg-enter" : "");
-        aWrap.innerHTML =
-          '<div class="flex items-center justify-between gap-2">' +
-            '<span class="font-label text-label-lg text-dark-primary flex items-center gap-2">' +
-              '<img src="https://lh3.googleusercontent.com/aida/ALJJyrAHD8oex2TsV3tH3Gqof9C1OH3Rar1WQLfnddFUOXXlWx46CEua8AEulJet2V52wSzxZPMAFP72vA1666O5-9PoEOC7GbATvlS7ANoESPVHmwHNlHY4sUPHePtNKObjTILwjTgzaQTk8mSH8sGsOfpXI6vBGi_8rgeRqFRaw1W7yMgEOSSeXqRWTKoHK2SBNT8d8LXry_6GVssnS8h3pALAI1LvKnV2HvuWIUTJTrOXw3b-LA_LOz9D7thZ8g" alt="AI" class="w-7 h-7 rounded-full object-cover border border-dark-primary">' +
-              '<span class="ai-title"></span>' +
-            '</span>' +
-            '<span class="ai-tag font-mono text-mono-sm text-dark-on-surface-variant tabular-nums"></span>' +
-          '</div>' +
-          '<p data-design-text-token="title-md" class="ai-body font-body text-title-md text-dark-on-surface text-pretty"></p>' +
-          (msg.evidence
-            ? '<div class="bg-dark-surface-container-high border border-dark-outline-variant rounded p-3 flex flex-col gap-1">' +
-                '<span class="font-label text-label-sm text-dark-primary">' + (appLang === "hi" ? "ग्रह एवं कुंडली आधार" : "Kundli & Graha Basis") + '</span>' +
-                '<span class="ai-ev font-mono text-body-sm text-dark-on-surface tabular-nums"></span>' +
-              '</div>'
-            : '');
-        aWrap.querySelector(".ai-title").textContent = msg.title || "Jyotish AI";
-        aWrap.querySelector(".ai-tag").textContent = msg.tag || "";
-        aWrap.querySelector(".ai-body").textContent = msg.text;
-        if (msg.evidence) aWrap.querySelector(".ai-ev").textContent = msg.evidence;
-
-        if (msg.showKundliBtn) {
-          var cta = document.createElement("a");
-          cta.href = "../planetary-positions-chart/PlanetaryPositionsChart.html";
-          cta.className = "mt-1 inline-flex items-center justify-center gap-2 w-full rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg py-2.5 px-4 hover:bg-dark-primary-container transition-colors duration-state-change";
-          cta.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span><span>' + (appLang === "hi" ? "पूरी कुंडली विस्तार से देखें →" : "View Complete Kundli →") + '</span>';
-          aWrap.appendChild(cta);
-        }
-        thread.appendChild(aWrap);
-      }
-    }
-
-    function renderActiveThread() {
-      var thread = document.getElementById("chat-thread");
-      if (!thread) return;
-      thread.innerHTML = "";
-
-      if (awaitingBirthDetails || !activeJatak) {
-        return;
-      }
-
-      var uid = activeJatak.id;
-      var history = chatsByUser[uid] || [];
-      if (history.length === 0) {
-        history = [{
-          role: "ai",
-          title: activeJatak.name + " • " + activeJatak.lagnaSign,
-          tag: "Default Saved",
-          text: appLang === "hi"
-            ? activeJatak.name + " की कुंडली सक्रिय है (" + activeJatak.lagnaSign + " लग्न, " + activeJatak.rashiSign + " राशि)। अब आप इसी कुंडली से जुड़ा कोई भी प्रश्न पूछ सकते हैं!"
-            : activeJatak.name + " ki Kundli default save hai (" + activeJatak.lagnaSign + " Lagna, " + activeJatak.rashiSign + " Rashi). Ab aap isi Kundli se judaa koi bhi prashn pooch sakte hain!",
-          evidence: "Lagna: " + activeJatak.lagna + " • Rashi: " + activeJatak.rashi,
-          showKundliBtn: true
-        }];
-        chatsByUser[uid] = history;
-        saveState();
-      }
-      for (var i = 0; i < history.length; i++) {
-        renderChatMessage(history[i], false);
-      }
-    }
-
-    function askQuick(txt) {
-      document.getElementById("chat-input").value = txt;
-      sendChat();
-    }
-
-    function sendChat() {
-      var input = document.getElementById("chat-input");
-      var q = (input.value || "").trim();
-      if (!q) return;
-
-      var thread = document.getElementById("chat-thread");
-      var low = q.toLowerCase();
-
-      var userMsg = { role: "user", text: q };
-      renderChatMessage(userMsg, true);
-      if (activeJatak && !awaitingBirthDetails) {
-        chatsByUser[activeJatak.id] = chatsByUser[activeJatak.id] || [];
-        chatsByUser[activeJatak.id].push(userMsg);
-      }
-
-      var parsedBirth = parseBirthFromText(q);
-      var aiMsg = null;
-
-      if (parsedBirth) {
-        activeEntry = parsedBirth;
-        activeJatak = computeKundliFromBirth(parsedBirth);
-        awaitingBirthDetails = false;
-
-        var exists = false;
-        for (var s = 0; s < savedJataks.length; s++) {
-          if (savedJataks[s].name === parsedBirth.name && savedJataks[s].date === parsedBirth.date) {
-            savedJataks[s] = parsedBirth;
-            exists = true;
-            break;
-          }
-        }
-        if (!exists) savedJataks.unshift(parsedBirth);
-
-        aiMsg = {
-          role: "ai",
-          title: (appLang === "hi" ? "कुंडली तैयार • " : "Kundli Ready • ") + activeJatak.name,
-          tag: "Saved Default",
-          text: appLang === "hi"
-            ? activeJatak.name + " की पूरी कुंडली बन गई है और डिफ़ॉल्ट सेव हो गई है! लग्न: " + activeJatak.lagna + ", चंद्र राशि: " + activeJatak.rashi + ", नक्षत्र: " + activeJatak.nakshatra + "। अब आप कोई भी प्रश्न पूछ सकते हैं।"
-            : activeJatak.name + " ki complete Kundli ban gayi hai aur default save ho gayi hai! Lagna: " + activeJatak.lagna + ", Chandra Rashi: " + activeJatak.rashi + ", Nakshatra: " + activeJatak.nakshatra + ". Ab aap koi bhi prashn pooch sakte hain.",
-          evidence: "Guru: " + activeJatak.planets.guru + " • Shani: " + activeJatak.planets.shani,
-          showKundliBtn: true
+        var rashiEn = ["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrishchika","Dhanu","Makara","Kumbha","Meena"];
+        var naksEn = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+        var fmtDms = function(deg) {
+          var s = norm(deg) % 30;
+          var dd = Math.floor(s);
+          var mm = Math.floor((s - dd) * 60);
+          var ss = Math.floor(((s - dd) * 60 - mm) * 60);
+          return (dd < 10 ? "0" : "") + dd + "°" + (mm < 10 ? "0" : "") + mm + "'" + (ss < 10 ? "0" : "") + ss + "\"";
         };
-        chatsByUser[activeJatak.id] = [userMsg, aiMsg];
-        saveState();
-        syncHeaderAndPill();
-      } else if (awaitingBirthDetails || !activeJatak) {
-        var isGreeting = /^(hi|hello|hey|namaste|pranam|om|har har mahadev)\b/i.test(low);
-        aiMsg = {
-          role: "ai",
-          title: appLang === "hi" ? (isGreeting ? "हर हर महादेव!" : "जन्म विवरण चाहिए") : (isGreeting ? "Har Har Mahadev!" : "Birth Details Required"),
-          tag: "Local Engine",
-          text: appLang === "hi"
-            ? (isGreeting ? "नमस्ते! " : "") + "कृपया अपना नाम, जन्म तिथि, समय और शहर लिखें (जैसे: \"Saurabh, 14 Aug 1982, 03:30 PM, Kanpur\") ताकि आपकी कुंडली बन सके।"
-            : (isGreeting ? "Namaste! " : "") + "Kripya apna Naam, Janm Tithi, Samay aur Shehar likhein (jaise: \"Saurabh, 14 Aug 1982, 03:30 PM, Kanpur\") taaki aapki Kundli default save ho sake."
-        };
-      } else {
-        var yrMatch = q.match(/\b(\d{4})\b/);
-        var yr = yrMatch ? parseInt(yrMatch[1], 10) : 2033;
-        var festAns = null;
-        if (low.indexOf("diwali") !== -1 || q.indexOf("दिवाली") !== -1) festAns = computeFestivalForYear(yr, "diwali");
-        else if (low.indexOf("holi") !== -1 || q.indexOf("होली") !== -1) festAns = computeFestivalForYear(yr, "holi");
 
-        var title = activeJatak.name + " • Jyotish AI";
-        var tag = activeJatak.lagnaSign + " Lagna";
-        var ans = "";
-        var ev = "Lagna: " + activeJatak.lagna + " • Rashi: " + activeJatak.rashi;
+        var lst = norm(280.46061837 + 360.98564736629 * dDays + (j.lon || 75.7885));
+        var lagnaLon = norm(lst - ayan + 72);
+        var lagnaIdx = Math.floor(lagnaLon / 30);
+        var sunLon = norm(280.460 + 0.9856474 * dDays - ayan);
+        var moonLon = norm(218.316 + 13.176396 * dDays - ayan);
+        var moonIdx = Math.floor(moonLon / 30);
+        var moonNakIdx = Math.floor(moonLon / (360 / 27));
+        var moonPada = Math.floor((moonLon % (360 / 27)) / (360 / 108)) + 1;
+        var rashiHi = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"];
 
-        if (festAns) {
-          title = appLang === "hi" ? "पंचांग व मुहूर्त" : "Panchang & Muhurta";
-          tag = "10K BCE–10K CE";
-          ans = festAns;
-          ev = "Surya Siddhanta • Tithi Verified";
-        } else if (/(shaadi|shadi|vivah|marriage|partner)/.test(low) || q.indexOf("शादी") !== -1 || q.indexOf("विवाह") !== -1) {
-          title = appLang === "hi" ? "विवाह एवं सप्तम भाव" : "Vivah & 7th House";
-          ans = appLang === "hi"
-            ? activeJatak.name + " की " + activeJatak.lagnaSign + " लग्न कुंडली में शनि (" + activeJatak.planets.shani + ") और गुरु (" + activeJatak.planets.guru + ") विवाह योग को दिशा दे रहे हैं। शुक्र (" + activeJatak.planets.shukra + ") की अनुकूलता से 2026–2027 में शुभ योग बन रहे हैं।"
-            : activeJatak.name + " ki " + activeJatak.lagnaSign + " Lagna Kundli mein Shani (" + activeJatak.planets.shani + ") aur Guru (" + activeJatak.planets.guru + ") vivah yog bana rahe hain. Shukra (" + activeJatak.planets.shukra + ") ke prabhav se 2026–2027 mein shubh yog hain.";
-          ev = "Shani: " + activeJatak.planets.shani + " • Guru: " + activeJatak.planets.guru;
-        } else if (/(career|job|naukri|business|vyapar|work|promotion)/.test(low) || q.indexOf("करियर") !== -1 || q.indexOf("नौकरी") !== -1) {
-          title = appLang === "hi" ? "करियर एवं कर्म भाव" : "Career & Karma Bhava";
-          ans = appLang === "hi"
-            ? activeJatak.name + " की कुंडली में बुध (" + activeJatak.planets.budh + ") और सूर्य (" + activeJatak.planets.surya + ") कर्म भाव को बल दे रहे हैं। तकनीकी, व्यापार और नेतृत्व कार्यों में अच्छी उन्नति के योग हैं।"
-            : activeJatak.name + " ki Kundli mein Budh (" + activeJatak.planets.budh + ") aur Surya (" + activeJatak.planets.surya + ") Karma sthana ko bal de rahe hain. Tech, business aur advisory mein unnati ke prabal yog hain.";
-          ev = "Budh: " + activeJatak.planets.budh + " • Surya: " + activeJatak.planets.surya;
-        } else if (/(dhan|paisa|wealth|money|finance|karz|loan|property|rich)/.test(low) || q.indexOf("धन") !== -1 || q.indexOf("पैसा") !== -1) {
-          title = appLang === "hi" ? "धन एवं संपत्ति योग" : "Dhan & Wealth Yoga";
-          ans = appLang === "hi"
-            ? activeJatak.name + " की कुंडली में गुरु (" + activeJatak.planets.guru + ") और शुक्र (" + activeJatak.planets.shukra + ") धन व लाभ भाव को बल दे रहे हैं। " + activeJatak.dashaLord + " की दशा में स्थिर निवेश और व्यापार से धन वृद्धि के प्रबल योग हैं।"
-            : activeJatak.name + " ki Kundli mein Guru (" + activeJatak.planets.guru + ") aur Shukra (" + activeJatak.planets.shukra + ") Dhan aur Labh bhava ko bal de rahe hain. " + activeJatak.dashaLord + " Dasha mein sthir nivesh se dhan vriddhi ke prabal yog hain.";
-          ev = "Guru: " + activeJatak.planets.guru + " • Shukra: " + activeJatak.planets.shukra;
-        } else if (/(health|sehat|bimari|rog|swasthya|doctor|ill)/.test(low) || q.indexOf("स्वास्थ्य") !== -1 || q.indexOf("सेहत") !== -1) {
-          title = appLang === "hi" ? "स्वास्थ्य एवं लग्न बल" : "Health & Lagna Strength";
-          ans = appLang === "hi"
-            ? activeJatak.name + " का लग्न " + activeJatak.lagnaSign + " है, जहाँ सूर्य (" + activeJatak.planets.surya + ") और चंद्र (" + activeJatak.planets.chandra + ") प्राण-बल दर्शाते हैं। नियमित दिनचर्या, प्रातः सूर्य-अर्घ्य और जल-सेवन से स्वास्थ्य उत्तम रहेगा।"
-            : activeJatak.name + " ka Lagna " + activeJatak.lagnaSign + " hai, jahan Surya (" + activeJatak.planets.surya + ") aur Chandra (" + activeJatak.planets.chandra + ") pran-bal dikhate hain. Niyamit dincharya aur Surya arghya se swasthya uttam rahega.";
-          ev = "Surya: " + activeJatak.planets.surya + " • Chandra: " + activeJatak.planets.chandra;
-        } else if (/(dosh|manglik|kaalsarp|kalsarp|sadesati|sade sati|shani|rahu|ketu)/.test(low) || q.indexOf("दोष") !== -1 || q.indexOf("मांगलिक") !== -1) {
-          title = appLang === "hi" ? "ग्रह दोष एवं शनि-राहु स्थिति" : "Dosh & Shani-Rahu Analysis";
-          ans = appLang === "hi"
-            ? activeJatak.name + " की कुंडली में मंगल (" + activeJatak.planets.mangal + "), शनि (" + activeJatak.planets.shani + ") और राहु (" + activeJatak.planets.rahu + ") की स्थिति संतुलित है। शनिवार को दीपदान और हनुमान चालीसा पाठ से किसी भी प्रकार का ग्रह-बाधा शांत रहता है।"
-            : activeJatak.name + " ki Kundli mein Mangal (" + activeJatak.planets.mangal + "), Shani (" + activeJatak.planets.shani + ") aur Rahu (" + activeJatak.planets.rahu + ") ki sthiti santulit hai. Shaniwar ko deepdaan aur Hanuman Chalisa se graha-badha shant rehti hai.";
-          ev = "Mangal: " + activeJatak.planets.mangal + " • Rahu: " + activeJatak.planets.rahu;
-        } else if (/(santan|child|baby|beta|beti|family|parivar|ghar)/.test(low) || q.indexOf("संतान") !== -1 || q.indexOf("परिवार") !== -1) {
-          title = appLang === "hi" ? "परिवार एवं संतान भाव" : "Family & Santan Yoga";
-          ans = appLang === "hi"
-            ? activeJatak.name + " की कुंडली में गुरु (" + activeJatak.planets.guru + ") पंचम भाव के कारक होकर शुभ दृष्टि दे रहे हैं। चंद्र (" + activeJatak.planets.chandra + ") की स्थिति परिवार में सुख-शांति और संतान उन्नति दर्शाती है।"
-            : activeJatak.name + " ki Kundli mein Guru (" + activeJatak.planets.guru + ") Pancham bhava ke karak hokar shubh drishti de rahe hain. Parivar mein sukh-shanti aur santan unnati ke yog hain.";
-          ev = "Guru: " + activeJatak.planets.guru + " • Chandra: " + activeJatak.planets.chandra;
-        } else if (/(videsh|foreign|abroad|travel|visa|yatra)/.test(low) || q.indexOf("विदेश") !== -1 || q.indexOf("यात्रा") !== -1) {
-          title = appLang === "hi" ? "विदेश यात्रा एवं नवम-द्वादश भाव" : "Videsh Yatra & 12th House";
-          ans = appLang === "hi"
-            ? activeJatak.name + " की कुंडली में राहु (" + activeJatak.planets.rahu + ") और चंद्र (" + activeJatak.planets.chandra + ") यात्रा व दूर-देश से लाभ के संकेत दे रहे हैं। सही समय पर प्रयास करने से सफलता मिलेगी।"
-            : activeJatak.name + " ki Kundli mein Rahu (" + activeJatak.planets.rahu + ") aur Chandra (" + activeJatak.planets.chandra + ") yatra aur door-desh se labh ke sanket de rahe hain.";
-          ev = "Rahu: " + activeJatak.planets.rahu + " • Chandra: " + activeJatak.planets.chandra;
-        } else if (/(upay|remedy|totka|puja|mantra|ratna|gemstone)/.test(low) || q.indexOf("उपाय") !== -1 || q.indexOf("मंत्र") !== -1) {
-          title = appLang === "hi" ? "सरल वैदिक उपाय" : "Vedic Upay & Remedies";
-          ans = appLang === "hi"
-            ? activeJatak.name + " (" + activeJatak.lagnaSign + " लग्न, दशा स्वामी " + activeJatak.dashaLord + ") के लिए सबसे उत्तम उपाय: नित्य \"ॐ नमः शिवाय\" का 108 बार जप, गुरुवार को पीले फल/चने का दान, और माता-पिता का आशीर्वाद लेना है।"
-            : activeJatak.name + " (" + activeJatak.lagnaSign + " Lagna, Dasha Swami " + activeJatak.dashaLord + ") ke liye saral upay: rozana \"Om Namah Shivaya\" 108 baar jap, Guruwar ko peela daan, aur Surya ko jal arpan karein.";
-          ev = "Dasha Lord: " + activeJatak.dashaLord + " • Nakshatra: " + activeJatak.nakshatra;
-        } else if (/(lagna|lagn|rashi|nakshatra|dasha)/.test(low) || q.indexOf("लग्न") !== -1 || q.indexOf("राशि") !== -1) {
-          title = appLang === "hi" ? "लग्न, राशि एवं दशा" : "Lagna, Rashi & Dasha";
-          ans = appLang === "hi"
-            ? activeJatak.name + " का लग्न " + activeJatak.lagna + ", चंद्र राशि " + activeJatak.rashi + ", और जन्म नक्षत्र " + activeJatak.nakshatra + " है। जन्म महादशा स्वामी " + activeJatak.dashaLord + " हैं।"
-            : activeJatak.name + " ka Lagna " + activeJatak.lagna + ", Chandra Rashi " + activeJatak.rashi + ", aur Janma Nakshatra " + activeJatak.nakshatra + " hai. Janma Mahadasha Swami " + activeJatak.dashaLord + " hain.";
-        } else {
-          ans = appLang === "hi"
-            ? activeJatak.name + " (" + activeJatak.lagnaSign + " लग्न, " + activeJatak.rashiSign + " राशि) की कुंडली के अनुसार गुरु (" + activeJatak.planets.guru + ") और चंद्र (" + activeJatak.planets.chandra + ") आपके प्रश्न में सकारात्मक दिशा दिखा रहे हैं। आप विवाह, करियर, धन, स्वास्थ्य, दोष या उपाय के बारे में भी पूछ सकते हैं।"
-            : activeJatak.name + " (" + activeJatak.lagnaSign + " Lagna, " + activeJatak.rashiSign + " Rashi) ki Kundli ke anusaar Guru (" + activeJatak.planets.guru + ") aur Chandra (" + activeJatak.planets.chandra + ") aapke prashn mein shubh sanket de rahe hain. Aap Shaadi, Career, Dhan, Health, Dosh ya Upay ke baare mein bhi pooch sakte hain.";
+        var grahaData = [
+          { label: "Sun • सूर्य", sym: "सू", lon: sunLon, ret: false },
+          { label: "Moon • चंद्र", sym: "चं", lon: moonLon, ret: false },
+          { label: "Mars • मंगल", sym: "मं", lon: norm(355.433 + 0.5240207 * dDays - ayan), ret: false },
+          { label: "Mercury • बुध", sym: "बु", lon: norm(sunLon + 18 * Math.sin(dDays * 0.054)), ret: false },
+          { label: "Jupiter • गुरु", sym: "गु", lon: norm(34.351 + 0.0830912 * dDays - ayan), ret: false },
+          { label: "Venus • शुक्र", sym: "शु", lon: norm(sunLon + 32 * Math.cos(dDays * 0.028)), ret: false },
+          { label: "Saturn • शनि", sym: "श", lon: norm(50.077 + 0.0334597 * dDays - ayan), ret: true },
+          { label: "Rahu • राहु", sym: "रा", lon: norm(125.0445 - 0.0529538 * dDays - ayan), ret: true },
+          { label: "Ketu • केतु", sym: "के", lon: norm(125.0445 - 0.0529538 * dDays - ayan + 180), ret: true }
+        ];
+
+        var placements = {};
+        for (var gi = 0; gi < grahaData.length; gi++) {
+          placements[grahaData[gi].sym] = Math.floor(grahaData[gi].lon / 30);
         }
-        aiMsg = { role: "ai", title: title, tag: tag, text: ans, evidence: ev };
-        chatsByUser[activeJatak.id] = chatsByUser[activeJatak.id] || [];
-        chatsByUser[activeJatak.id].push(aiMsg);
-        saveState();
-      }
 
-      var thinking = document.createElement("div");
-      thinking.className = "flex items-center gap-2.5 msg-enter";
-      thinking.innerHTML =
-        '<span class="material-symbols-outlined text-title-lg text-dark-primary astrolabe-spin" style="animation-duration:2.2s;" aria-hidden="true">auto_awesome</span>' +
-        '<div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md px-4 py-2.5 font-body text-body-md text-dark-on-surface-variant">' +
-          (appLang === "hi" ? "कुंडली पढ़ी जा रही है..." : "Reading chart...") +
-        '</div>';
-      thread.appendChild(thinking);
-      input.value = "";
-      input.style.height = "auto";
-      window.scrollTo(0, document.body.scrollHeight);
+        var d1Rashis = [], d1Planets = [], chRashis = [], chPlanets = [];
+        for (var h = 0; h < 12; h++) {
+          var rIdx = (lagnaIdx + h) % 12;
+          d1Rashis.push(rIdx + 1);
+          var list = h === 0 ? ["लग्न"] : [];
+          for (var gp in placements) { if (placements[gp] === rIdx) list.push(gp); }
+          d1Planets.push(list.length ? list.join(" • ") : "—");
 
-      var geminiKey = "AQ.Ab8RN6I9Fd8DzMa-88znba8Ogps2vX6SSYZtk2X19BGkxEFVzg";
-      try { geminiKey = localStorage.getItem("brahmastra_gemini_key") || window.GEMINI_API_KEY || geminiKey; } catch (e) {}
-
-      function finishWithMsg(finalMsg) {
-        if (thinking.parentNode) thinking.parentNode.removeChild(thinking);
-        renderChatMessage(finalMsg, true);
-        window.scrollTo(0, document.body.scrollHeight);
-      }
-
-      if (geminiKey && activeJatak && !parsedBirth && !awaitingBirthDetails) {
-        var sysPrompt = "You are Brahmastra Jyotish AI (warm, respectful Vedic Astrologer). Reply in " + (appLang === "hi" ? "Hindi" : "natural Hinglish") + ". Ground your answer strictly in this Jatak's Sidereal Lahiri Kundli: Name=" + activeJatak.name + ", Lagna=" + activeJatak.lagna + ", Rashi=" + activeJatak.rashi + ", Nakshatra=" + activeJatak.nakshatra + ", DashaLord=" + activeJatak.dashaLord + ", Planets=" + JSON.stringify(activeJatak.planets) + ". Keep the answer clear, helpful, and human-like.";
-        fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(geminiKey), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: sysPrompt + "\n\nUser Question: " + q }] }] })
-        })
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-          var replyTxt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-          if (replyTxt && replyTxt.trim()) {
-            aiMsg.text = replyTxt.trim();
-            aiMsg.tag = "Gemini AI • " + activeJatak.lagnaSign;
-            saveState();
-          }
-          finishWithMsg(aiMsg);
-        })
-        .catch(function() {
-          finishWithMsg(aiMsg);
-        });
-      } else {
-        setTimeout(function() {
-          finishWithMsg(aiMsg);
-        }, 280);
-      }
-    }
-
-    function saveGeminiKey() {
-      var inp = document.getElementById("gemini-key-input");
-      var badge = document.getElementById("gemini-mode-badge");
-      var val = (inp && inp.value ? inp.value : "").trim();
-      try {
-        if (val) {
-          localStorage.setItem("brahmastra_gemini_key", val);
-          if (badge) badge.textContent = "Gemini + Local";
-        } else {
-          localStorage.removeItem("brahmastra_gemini_key");
-          if (badge) badge.textContent = "Gemini + Local";
+          var crIdx = (moonIdx + h) % 12;
+          chRashis.push(crIdx + 1);
+          var clist = [];
+          for (var cg in placements) { if (placements[cg] === crIdx) clist.push(cg); }
+          chPlanets.push(clist.length ? clist.join(" • ") : "—");
         }
-      } catch (e) {}
-    }
 
-    function openProfileSheet() {
-      var list = document.getElementById("profile-sheet-list");
-      if (!list) return;
-      list.innerHTML = "";
-      if (savedJataks.length === 0) {
-        list.innerHTML = '<p class="font-body text-body-md text-dark-on-surface-variant py-2">' +
-          (appLang === "hi" ? "अभी कोई जातक सेव नहीं है। नीचे + New User से शुरू करें।" : "Abhi koi user saved nahi hai. Neeche + New User par tap karein.") +
-        '</p>';
-      } else {
-        for (var i = 0; i < savedJataks.length; i++) {
-          var p = savedJataks[i];
-          var isCur = activeJatak && !awaitingBirthDetails && activeJatak.name === p.name && activeJatak.date === p.date;
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = isCur
-            ? "w-full text-left bg-dark-surface-container-lowest border border-dark-primary rounded-md p-3.5 flex items-center justify-between gap-2"
-            : "w-full text-left bg-dark-surface-container-lowest border border-dark-outline-variant hover:border-dark-primary rounded-md p-3.5 flex items-center justify-between gap-2";
-          btn.innerHTML =
-            '<div class="flex items-center gap-3 min-w-0">' +
-              '<span class="w-10 h-10 rounded-full bg-dark-primary text-dark-on-primary font-title text-title-md inline-flex items-center justify-center shrink-0">' + p.name.charAt(0).toUpperCase() + '</span>' +
-              '<div class="min-w-0">' +
-                '<div class="font-title text-title-md text-dark-on-surface truncate">' + p.name + '</div>' +
-                '<div class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">' + p.date + ' • ' + p.city + '</div>' +
+        CHARTS.d1.sub = "North Indian Diamond • " + rashiHi[lagnaIdx] + " लग्न";
+        CHARTS.d1.rashis = d1Rashis;
+        CHARTS.d1.planets = d1Planets;
+        CHARTS.chandra.sub = "Moon Ascendant • " + rashiHi[moonIdx] + " राशि";
+        CHARTS.chandra.rashis = chRashis;
+        CHARTS.chandra.planets = chPlanets;
+        switchChart("d1");
+
+        var sLag = document.getElementById("sum-lagna-sign");
+        var sLagDeg = document.getElementById("sum-lagna-deg");
+        var sRashi = document.getElementById("sum-rashi-sign");
+        var sNak = document.getElementById("sum-nak-name");
+        var sPada = document.getElementById("sum-nak-pada");
+        if (sLag) sLag.textContent = rashiEn[lagnaIdx];
+        if (sLagDeg) sLagDeg.textContent = fmtDms(lagnaLon);
+        if (sRashi) sRashi.textContent = rashiEn[moonIdx];
+        if (sNak) sNak.textContent = naksEn[moonNakIdx];
+        if (sPada) sPada.textContent = "Pada " + moonPada;
+
+        var gList = document.getElementById("graha-list");
+        if (gList) {
+          gList.innerHTML = "";
+          for (var k = 0; k < grahaData.length; k++) {
+            var gd = grahaData[k];
+            var sIdx = Math.floor(gd.lon / 30);
+            var hNum = ((sIdx - lagnaIdx + 12) % 12) + 1;
+            var nIdx = Math.floor(gd.lon / (360 / 27));
+            var pad = Math.floor((gd.lon % (360 / 27)) / (360 / 108)) + 1;
+            var row = document.createElement("div");
+            row.className = "py-2.5 flex items-center justify-between gap-2";
+            row.innerHTML =
+              '<div>' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<p class="font-label text-label-lg text-dark-on-surface">' + gd.label + '</p>' +
+                  (gd.ret ? '<span class="font-label text-label-sm bg-dark-surface-container text-dark-primary px-1.5 py-0.5 rounded">R</span>' : '') +
+                '</div>' +
+                '<p class="font-body text-body-sm text-dark-on-surface-variant">' + rashiEn[sIdx] + ' (H' + hNum + ') • ' + naksEn[nIdx] + ' ' + pad + '</p>' +
               '</div>' +
-            '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0">' +
-              '<button type="button" aria-label="Edit profile" class="edit-prof-btn w-8 h-8 rounded-full bg-dark-surface-container border border-dark-outline text-dark-primary inline-flex items-center justify-center hover:border-dark-primary">' +
-                '<span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>' +
-              '</button>' +
-              (isCur ? '<span class="material-symbols-outlined text-title-lg text-dark-primary" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">check_circle</span>' : '') +
-            '</div>';
-          btn.querySelector(".edit-prof-btn").onclick = (function(idx) {
-            return function(e) { openEditProfile(idx, e); };
-          })(i);
-          btn.onclick = (function(prof) {
-            return function() {
-              activeEntry = prof;
-              activeJatak = computeKundliFromBirth(prof);
-              awaitingBirthDetails = false;
-              saveState();
-              syncHeaderAndPill();
-              renderActiveThread();
-              closeProfileSheet();
-            };
-          })(p);
-          list.appendChild(btn);
+              '<span class="font-mono text-mono-sm text-dark-primary tabular-nums">' + fmtDms(gd.lon) + '</span>';
+            gList.appendChild(row);
+          }
         }
-      }
-      document.getElementById("edit-profile-panel").classList.add("hidden");
-      document.getElementById("profile-sheet").classList.remove("hidden");
-    }
 
-    var editingProfileIdx = -1;
-    function openEditProfile(idx, ev) {
-      if (ev) ev.stopPropagation();
-      editingProfileIdx = idx;
-      var p = savedJataks[idx];
-      if (!p) return;
-      document.getElementById("edit-name").value = p.name || "";
-      document.getElementById("edit-date").value = p.date || "1982-08-14";
-      document.getElementById("edit-time").value = p.time || "15:30";
-      document.getElementById("edit-city").value = p.city || "Kanpur";
-      document.getElementById("edit-profile-panel").classList.remove("hidden");
-    }
-    function cancelEditProfile() {
-      editingProfileIdx = -1;
-      document.getElementById("edit-profile-panel").classList.add("hidden");
-    }
-    function saveEditedProfile() {
-      if (editingProfileIdx < 0 || !savedJataks[editingProfileIdx]) return;
-      var nm = (document.getElementById("edit-name").value || "").trim() || "Jatak";
-      var dt = document.getElementById("edit-date").value || "1982-08-14";
-      var tm = document.getElementById("edit-time").value || "15:30";
-      var ct = (document.getElementById("edit-city").value || "").trim() || "Kanpur";
-      var coords = CITY_COORDS[ct.toLowerCase()] || { city: ct, lat: 26.4499, lon: 80.3319 };
-      var updated = { id: nm + "|" + dt + "|" + tm, name: nm, date: dt, time: tm, city: coords.city, lat: coords.lat, lon: coords.lon };
-      savedJataks[editingProfileIdx] = updated;
-      activeEntry = updated;
-      activeJatak = computeKundliFromBirth(updated);
-      awaitingBirthDetails = false;
-      saveState();
-      cancelEditProfile();
-      syncHeaderAndPill();
-      renderActiveThread();
-      openProfileSheet();
-    }
-
-    function closeProfileSheet() {
-      document.getElementById("profile-sheet").classList.add("hidden");
-    }
-
-    function startNewUserFlow() {
-      awaitingBirthDetails = true;
-      closeProfileSheet();
-      syncHeaderAndPill();
-      renderActiveThread();
-      document.getElementById("chat-input").focus();
-    }
-
-    function speakRishiGreeting() {
-      var txtEl = document.getElementById("rishi-ask-text");
-      var btnTxt = document.getElementById("rishi-speak-txt");
-      var iconEl = document.getElementById("rishi-speak-icon");
-      var msg = (txtEl && txtEl.textContent) ? txtEl.textContent : "Aayushman Bhava! Kripya apna Naam, Janm Tithi, Samay aur Shehar batayein.";
-      try {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          var utter = new SpeechSynthesisUtterance(msg);
-          utter.lang = appLang === "hi" ? "hi-IN" : "en-IN";
-          utter.rate = 0.92;
-          if (btnTxt) btnTxt.textContent = appLang === "hi" ? "बोल रहे हैं..." : "Speaking...";
-          if (iconEl) iconEl.textContent = "graphic_eq";
-          utter.onend = function() {
-            if (btnTxt) btnTxt.textContent = appLang === "hi" ? "सुनें" : "Suno / Listen";
-            if (iconEl) iconEl.textContent = "volume_up";
-          };
-          window.speechSynthesis.speak(utter);
-          return;
+        var bList = document.getElementById("shadbala-list");
+        if (bList) {
+          var balaItems = [
+            { name: "गुरु (Jupiter)", pct: 68 + (Math.floor(grahaData[4].lon) % 28), cls: "bg-dark-primary-container", txt: "text-dark-primary" },
+            { name: "शनि (Saturn)", pct: 64 + (Math.floor(grahaData[6].lon) % 27), cls: "bg-dark-secondary", txt: "text-dark-secondary" },
+            { name: "चंद्र (Moon)", pct: 66 + (Math.floor(grahaData[1].lon) % 29), cls: "bg-dark-tertiary", txt: "text-dark-tertiary" },
+            { name: "सूर्य (Sun)", pct: 62 + (Math.floor(grahaData[0].lon) % 26), cls: "bg-dark-primary", txt: "text-dark-primary" }
+          ];
+          bList.innerHTML = "";
+          for (var bi = 0; bi < balaItems.length; bi++) {
+            var it = balaItems[bi];
+            var wrap = document.createElement("div");
+            wrap.className = "flex flex-col gap-1";
+            wrap.innerHTML =
+              '<div class="flex items-center justify-between">' +
+                '<span class="font-label text-label-sm text-dark-on-surface">' + it.name + '</span>' +
+                '<span class="font-mono text-mono-sm ' + it.txt + ' tabular-nums">' + it.pct + '%</span>' +
+              '</div>' +
+              '<div class="w-full h-2 rounded-full bg-dark-surface-container overflow-hidden">' +
+                '<div class="h-full rounded-full ' + it.cls + '" style="width:' + it.pct + '%"></div>' +
+              '</div>';
+            bList.appendChild(wrap);
+          }
         }
       } catch (e) {}
-      if (btnTxt) btnTxt.textContent = appLang === "hi" ? "पढ़ें ↑" : "Read ↑";
-    }
+    })();
 
-    function startVoiceInput() {
-      var iconEl = document.getElementById("voice-mic-icon");
-      var inp = document.getElementById("chat-input");
-      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        if (inp) {
-          inp.placeholder = appLang === "hi" ? "इस ब्राउज़र में माइक उपलब्ध नहीं है, कृपया लिखें..." : "Mic browser mein supported nahi hai, kripya type karein...";
-          inp.focus();
-        }
-        return;
-      }
-      try {
-        var rec = new SR();
-        rec.lang = appLang === "hi" ? "hi-IN" : "en-IN";
-        rec.interimResults = false;
-        rec.maxAlternatives = 1;
-        if (iconEl) iconEl.textContent = "graphic_eq";
-        rec.onresult = function(ev) {
-          var transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-          if (inp && transcript) {
-            inp.value = transcript;
-            sendChat();
-          }
-        };
-        rec.onend = function() {
-          if (iconEl) iconEl.textContent = "mic";
-        };
-        rec.onerror = function() {
-          if (iconEl) iconEl.textContent = "mic";
-        };
-        rec.start();
-      } catch (e) {
-        if (iconEl) iconEl.textContent = "mic";
-      }
-    }
-
-    function applyChatLang() {
+    var appLang = localStorage.getItem("grahasthiti_lang") || "en";
+    function applyKundliLang() {
       var btn = document.getElementById("lang-toggle-btn");
-      var heroH = document.getElementById("hero-heading");
-      var rishiAsk = document.getElementById("rishi-ask-text");
-      var speakTxt = document.getElementById("rishi-speak-txt");
-      var inp = document.getElementById("chat-input");
-      var chgTxt = document.getElementById("asking-change-txt");
-      var shTitle = document.getElementById("sheet-title");
-      var addFam = document.getElementById("add-family-txt");
-
+      var cta = document.getElementById("kundli-pdf-cta-txt");
+      var saveTxt = document.getElementById("pdf-save-btn-txt");
       if (btn) btn.textContent = appLang === "hi" ? "EN" : "हिन्दी";
-      if (heroH) heroH.textContent = appLang === "hi" ? "आयुष्मान भव!" : "Aayushman Bhava!";
-      if (rishiAsk) {
-        rishiAsk.textContent = appLang === "hi"
-          ? "कृपया अपना नाम, जन्म तिथि, समय और शहर बताएं — ताकि मैं आपकी पूरी कुंडली बना सकूँ।"
-          : "Kripya apna Naam, Janm Tithi, Samay aur Shehar batayein — taaki main aapki poori Kundli bana sakoon.";
-      }
-      if (speakTxt) speakTxt.textContent = appLang === "hi" ? "सुनें" : "Suno / Listen";
-      if (inp) inp.placeholder = appLang === "hi" ? "नाम, जन्म तिथि, समय, शहर या प्रश्न लिखें..." : "Naam, DOB, Time, City ya apna prashn likhein...";
-      if (chgTxt) chgTxt.querySelector("span").textContent = appLang === "hi" ? "बदलें" : "Change";
-      if (shTitle) shTitle.textContent = appLang === "hi" ? "जातक बदलें" : "Switch profile.";
-      if (addFam) addFam.textContent = appLang === "hi" ? "+ नया जातक (चैट से कुंडली बनाएँ)" : "+ New User (Chat se Kundli Banayein)";
-
-      syncHeaderAndPill();
-      renderActiveThread();
+      if (cta) cta.textContent = appLang === "hi" ? "कुंडली PDF रिपोर्ट बनाएं" : "Generate Kundli PDF Report";
+      if (saveTxt) saveTxt.textContent = appLang === "hi" ? "कुंडली PDF सेव करें" : "Save Kundli PDF";
     }
-
     function toggleAppLang() {
       appLang = appLang === "hi" ? "en" : "hi";
       try { localStorage.setItem("grahasthiti_lang", appLang); } catch (e) {}
-      applyChatLang();
+      applyKundliLang();
     }
 
-    function logoutClientSession() {
-      try { localStorage.removeItem("grahasthiti_session_id"); } catch (e) {}
-      window.location.href = "../login-gate/LoginGate.html";
-    }
+    function openPatrikaPdfSheet() {
+      var name = (document.getElementById("kundli-jatak-name") || {}).textContent || "Jatak";
+      var meta = (document.getElementById("kundli-jatak-meta") || {}).textContent || "";
+      var lagna = (document.getElementById("sum-lagna-sign") || {}).textContent || "";
+      var lagnaDeg = (document.getElementById("sum-lagna-deg") || {}).textContent || "";
+      var rashi = (document.getElementById("sum-rashi-sign") || {}).textContent || "";
+      var nak = (document.getElementById("sum-nak-name") || {}).textContent || "";
+      var pada = (document.getElementById("sum-nak-pada") || {}).textContent || "";
 
-    function toggleIdGate() {
-      var bar = document.getElementById("id-login-bar");
-      if (bar) bar.classList.toggle("hidden");
-    }
+      var metaEl = document.getElementById("pdf-preview-meta");
+      if (metaEl) metaEl.textContent = name + " • " + meta;
 
-    function initIdGate() {
-      var bar = document.getElementById("id-login-bar");
-      var badge = document.getElementById("id-gate-badge");
-      var sid = "";
-      try { sid = localStorage.getItem("grahasthiti_session_id") || ""; } catch (e) {}
-      if (sid && bar) {
-        bar.classList.add("hidden");
-        if (badge) badge.textContent = sid;
+      var sumEl = document.getElementById("pdf-preview-summary");
+      if (sumEl) {
+        sumEl.innerHTML =
+          '<div style="background:#FDECC8;padding:6px;border-radius:4px;"><div style="color:#9A3412;font-size:10px;">LAGNA</div><div style="font-weight:700;">' + lagna + '</div><div style="font-size:10px;">' + lagnaDeg + '</div></div>' +
+          '<div style="background:#FDECC8;padding:6px;border-radius:4px;"><div style="color:#9A3412;font-size:10px;">RASHI</div><div style="font-weight:700;">' + rashi + '</div><div style="font-size:10px;">Moon Sign</div></div>' +
+          '<div style="background:#FDECC8;padding:6px;border-radius:4px;"><div style="color:#9A3412;font-size:10px;">NAKSHATRA</div><div style="font-weight:700;">' + nak + '</div><div style="font-size:10px;">' + pada + '</div></div>';
       }
-    }
 
-    function loginWithSimpleId() {
-      var inp = document.getElementById("simple-id-input");
-      var msg = document.getElementById("id-gate-msg");
-      var badge = document.getElementById("id-gate-badge");
-      var val = (inp && inp.value ? inp.value : "").trim().toUpperCase();
-      if (!val) {
-        if (msg) { msg.textContent = "Kripya apni ID daalein."; msg.classList.remove("hidden"); }
-        return;
-      }
-      if (val === "140885" || val === "SAURABH-MASTER") {
-        try { localStorage.setItem("grahasthiti_session_id", "140885"); } catch (e) {}
-        if (msg) msg.classList.add("hidden");
-        window.location.href = "../master-control/MasterControl.html";
-        return;
-      }
-      var reg = [
-        { id: "GS-1042", name: "Rahul Verma", enabled: true },
-        { id: "GS-1089", name: "Ananya Joshi", enabled: true },
-        { id: "GS-1104", name: "Vikram Singh", enabled: false }
-      ];
-      try {
-        var raw = localStorage.getItem("grahasthiti_client_registry");
-        if (raw) {
-          var p = JSON.parse(raw);
-          if (Array.isArray(p) && p.length > 0) reg = p;
+      var gPrev = document.getElementById("pdf-preview-grahas");
+      var gRows = document.querySelectorAll("#graha-list > div");
+      if (gPrev) {
+        gPrev.innerHTML = "";
+        for (var i = 0; i < gRows.length; i++) {
+          var ps = gRows[i].querySelectorAll("p");
+          var degSpan = gRows[i].querySelector("span.font-mono");
+          var gName = ps[0] ? ps[0].textContent : "";
+          var gInfo = ps[1] ? ps[1].textContent : "";
+          var gDeg = degSpan ? degSpan.textContent : "";
+          var r = document.createElement("div");
+          r.className = "py-1.5 flex items-center justify-between gap-2";
+          r.innerHTML = '<div><span style="font-weight:700;">' + gName + '</span> <span style="color:#4338CA;font-size:11px;">(' + gInfo + ')</span></div><span style="font-family:Fira Code,monospace;font-weight:600;">' + gDeg + '</span>';
+          gPrev.appendChild(r);
         }
-      } catch (e) {}
+      }
 
-      for (var i = 0; i < reg.length; i++) {
-        if (reg[i].id.toUpperCase() === val) {
-          if (!reg[i].enabled) {
-            if (msg) { msg.textContent = "Ye ID band kar di gayi hai. Master se sampark karein."; msg.classList.remove("hidden"); }
-            return;
+      var statusEl = document.getElementById("pdf-status-msg");
+      if (statusEl) statusEl.classList.add("hidden");
+      document.getElementById("patrika-pdf-sheet").classList.remove("hidden");
+    }
+
+    function closePatrikaPdfSheet() {
+      document.getElementById("patrika-pdf-sheet").classList.add("hidden");
+    }
+
+    function generateKundliPdf() {
+      var statusEl = document.getElementById("pdf-status-msg");
+      var name = ((document.getElementById("kundli-jatak-name") || {}).textContent || "Jatak").trim();
+      var meta = ((document.getElementById("kundli-jatak-meta") || {}).textContent || "").trim();
+      var lagna = ((document.getElementById("sum-lagna-sign") || {}).textContent || "").trim();
+      var lagnaDeg = ((document.getElementById("sum-lagna-deg") || {}).textContent || "").trim();
+      var rashi = ((document.getElementById("sum-rashi-sign") || {}).textContent || "").trim();
+      var nak = ((document.getElementById("sum-nak-name") || {}).textContent || "").trim();
+      var pada = ((document.getElementById("sum-nak-pada") || {}).textContent || "").trim();
+
+      try {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          if (statusEl) {
+            statusEl.textContent = appLang === "hi" ? "PDF इंजन लोड हो रहा है, कृपया 2 सेकंड बाद पुनः प्रयास करें।" : "PDF engine loading, please tap again in 2 seconds.";
+            statusEl.classList.remove("hidden");
           }
-          try { localStorage.setItem("grahasthiti_session_id", reg[i].id); } catch (e) {}
-          if (badge) badge.textContent = reg[i].id;
-          if (msg) msg.classList.add("hidden");
-          document.getElementById("id-login-bar").classList.add("hidden");
           return;
         }
-      }
-      if (msg) { msg.textContent = "Galat ID. Sahi Client ID ya Master ID (140885) daalein."; msg.classList.remove("hidden"); }
-    }
+        var jsPDF = window.jspdf.jsPDF;
+        var doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
 
-    initIdGate();
-    applyChatLang();
+        doc.setFillColor(255, 249, 238);
+        doc.rect(0, 0, 210, 297, "F");
+        doc.setDrawColor(180, 83, 9);
+        doc.setLineWidth(0.8);
+        doc.rect(10, 10, 190, 277);
+
+        doc.setTextColor(154, 52, 18);
+        doc.setFontSize(20);
+        doc.text("BRAHMASTRA JANAM PATRIKA", 105, 23, { align: "center" });
+
+        doc.setTextColor(30, 27, 75);
+        doc.setFontSize(12);
+        doc.text(name + "  |  " + meta, 105, 31, { align: "center" });
+
+        doc.setDrawColor(217, 119, 6);
+        doc.line(16, 36, 194, 36);
+
+        doc.setFontSize(10.5);
+        doc.text("Lagna: " + lagna + " (" + lagnaDeg + ")", 18, 44);
+        doc.text("Rashi: " + rashi, 88, 44);
+        doc.text("Nakshatra: " + nak + " (" + pada + ")", 136, 44);
+
+        // Draw North Indian Diamond Kundli Chart
+        var cx = 65, cy = 54, sz = 80;
+        doc.setDrawColor(154, 52, 18);
+        doc.setLineWidth(0.6);
+        doc.rect(cx, cy, sz, sz);
+        doc.line(cx, cy, cx + sz, cy + sz);
+        doc.line(cx + sz, cy, cx, cy + sz);
+        doc.line(cx + sz / 2, cy, cx + sz, cy + sz / 2);
+        doc.line(cx + sz, cy + sz / 2, cx + sz / 2, cy + sz);
+        doc.line(cx + sz / 2, cy + sz, cx, cy + sz / 2);
+        doc.line(cx, cy + sz / 2, cx + sz / 2, cy);
+
+        var rCoords = [
+          [105, 89],[85, 70],[79, 77],[99, 96],[79, 115],[85, 121],
+          [105, 103],[125, 121],[131, 115],[111, 96],[131, 77],[125, 70]
+        ];
+        doc.setFontSize(8.5);
+        doc.setTextColor(154, 52, 18);
+        for (var rIdx = 1; rIdx <= 12; rIdx++) {
+          var rTxt = ((document.getElementById("r" + rIdx) || {}).textContent || String(rIdx));
+          doc.text(rTxt, rCoords[rIdx - 1][0], rCoords[rIdx - 1][1], { align: "center" });
+        }
+
+        // Planetary Positions Table
+        var yPos = 148;
+        doc.setTextColor(154, 52, 18);
+        doc.setFontSize(13);
+        doc.text("NAVAGRAHA STHITI (SIDEREAL LAHIRI)", 18, yPos);
+        yPos += 6;
+        doc.setDrawColor(217, 119, 6);
+        doc.line(18, yPos, 192, yPos);
+        yPos += 7;
+
+        var gRows = document.querySelectorAll("#graha-list > div");
+        doc.setFontSize(10);
+        doc.setTextColor(30, 27, 75);
+        for (var i = 0; i < gRows.length; i++) {
+          var ps = gRows[i].querySelectorAll("p");
+          var degSpan = gRows[i].querySelector("span.font-mono");
+          var gLabel = (ps[0] ? ps[0].textContent : "").replace(/[^\x20-\x7E]/g, "").replace(/\s+/g, " ").trim();
+          var gInfo = (ps[1] ? ps[1].textContent : "").replace(/[^\x20-\x7E]/g, "").trim();
+          var gDeg = (degSpan ? degSpan.textContent : "").trim();
+          doc.text(gLabel || ("Graha " + (i + 1)), 18, yPos);
+          doc.text(gInfo, 68, yPos);
+          doc.text(gDeg, 190, yPos, { align: "right" });
+          yPos += 8;
+        }
+
+        doc.setDrawColor(217, 119, 6);
+        doc.line(16, 268, 194, 268);
+        doc.setFontSize(9.5);
+        doc.setTextColor(154, 52, 18);
+        doc.text("Brahmastra Jyotish App  •  Developed by Saurabh", 105, 276, { align: "center" });
+
+        var safeName = (name.replace(/[^a-zA-Z0-9]+/g, "_") || "Kundli");
+        doc.save(safeName + "_Brahmastra_Kundli.pdf");
+
+        if (statusEl) {
+          statusEl.textContent = appLang === "hi" ? "कुंडली PDF डाउनलोड हो गई है!" : "Kundli PDF saved successfully!";
+          statusEl.classList.remove("hidden");
+        }
+      } catch (e) {
+        if (statusEl) {
+          statusEl.textContent = appLang === "hi" ? "PDF बनाने में समस्या आई, कृपया पुनः प्रयास करें।" : "Could not generate PDF. Please try again.";
+          statusEl.classList.remove("hidden");
+        }
+      }
+    }
+    applyKundliLang();
   </script>
 
 
