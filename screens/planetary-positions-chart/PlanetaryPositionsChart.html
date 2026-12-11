@@ -147,7 +147,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="relative z-10 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <!-- COMPONENT: button-icon -->
-          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to birth details" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container hover:bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant transition-colors duration-state-change">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.location.href=&#39;../jyotish-ai-chat/JyotishAiChat.html&#39;" aria-label="Back to chat" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container hover:bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           </button>
           <div>
@@ -157,6 +157,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <a id="master-shortcut-btn" href="../master-control/MasterControl.html" class="hidden inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-dark-surface-container border border-dark-primary text-dark-primary font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">admin_panel_settings</span>
+            <span>Master</span>
+          </a>
           <button type="button" onclick="openPatrikaPdfSheet()" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-label-lg" aria-hidden="true">picture_as_pdf</span>
             <span>PDF</span>
@@ -593,10 +597,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <p id="pdf-status-msg" class="hidden font-body text-body-sm text-dark-primary text-center"></p>
 
-        <button type="button" onclick="generateKundliPdf()" class="w-full rounded-md bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-label text-label-lg py-3 px-4 flex items-center justify-center gap-2 transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
-          <span id="pdf-save-btn-txt">Save Kundli PDF</span>
-        </button>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closePatrikaPdfSheet()" class="w-full rounded-md bg-dark-surface-container border border-dark-outline text-dark-on-surface font-label text-label-lg py-3 px-4 flex items-center justify-center gap-1.5 hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span id="pdf-back-btn-txt">Back</span>
+          </button>
+          <button type="button" onclick="generateKundliPdf()" class="w-full rounded-md bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-label text-label-lg py-3 px-4 flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+            <span id="pdf-save-btn-txt">Save PDF</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -813,9 +823,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var btn = document.getElementById("lang-toggle-btn");
       var cta = document.getElementById("kundli-pdf-cta-txt");
       var saveTxt = document.getElementById("pdf-save-btn-txt");
+      var backTxt = document.getElementById("pdf-back-btn-txt");
       if (btn) btn.textContent = appLang === "hi" ? "EN" : "हिन्दी";
       if (cta) cta.textContent = appLang === "hi" ? "कुंडली PDF रिपोर्ट बनाएं" : "Generate Kundli PDF Report";
-      if (saveTxt) saveTxt.textContent = appLang === "hi" ? "कुंडली PDF सेव करें" : "Save Kundli PDF";
+      if (saveTxt) saveTxt.textContent = appLang === "hi" ? "PDF सेव करें" : "Save PDF";
+      if (backTxt) backTxt.textContent = appLang === "hi" ? "वापस" : "Back";
+      try {
+        var mBtn = document.getElementById("master-shortcut-btn");
+        if (mBtn && localStorage.getItem("grahasthiti_session_id") === "140885") {
+          mBtn.classList.remove("hidden");
+        }
+      } catch (e) {}
     }
     function toggleAppLang() {
       appLang = appLang === "hi" ? "en" : "hi";
